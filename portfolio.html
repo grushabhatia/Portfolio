@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grusha Bhatia — Project Manager & AI Operations</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #1e1e1e;
+    --accent: #c8a96e;
+    --accent-soft: rgba(200, 169, 110, 0.12);
+    --text: #e8e4de;
+    --text-muted: #6b6560;
+    --text-dim: #3a3530;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .hero-grid-line:nth-child(1) { left: 25%; }
+  .hero-grid-line:nth-child(2) { left: 50%; }
+  .hero-grid-line:nth-child(3) { left: 75%; }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-headline {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-outline {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 3rem;
+    right: 4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 60px;
+    background: var(--text-dim);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 7rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: var(--white);
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .about-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .timeline-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    padding-top: 0.2rem;
+  }
+
+  .timeline-content strong {
+    display: block;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-content span {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  /* ── PROJECTS ── */
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 3rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .project-card:hover { border-color: var(--accent); }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .project-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    max-width: 680px;
+  }
+
+  .project-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+  }
+
+  .detail-item strong {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .detail-item span {
+    color: var(--text);
+    font-size: 0.88rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .status-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: #4ade80;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .status-live::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ── COMING SOON CARD ── */
+  .coming-soon-card {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    padding: 3rem;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  .cs-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .cs-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .cs-desc {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+  }
+
+  .achievement-item {
+    background: var(--bg);
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .achievement-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .achievement-label {
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .achievement-context {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .cert-item {
+    background: var(--bg);
+    padding: 1.75rem 2rem;
+    transition: background 0.2s;
+  }
+
+  .cert-item:hover { background: var(--surface); }
+
+  .cert-issuer {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .cert-name {
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 0.3rem;
+  }
+
+  .cert-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+  }
+
+  .cert-highlight {
+    background: var(--accent-soft) !important;
+    border-left: 2px solid var(--accent);
+  }
+
+  /* ── BUILDING ── */
+  .building-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .building-item {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+
+  .building-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .building-title {
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .building-desc {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .building-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.5rem;
+  }
+
+  /* ── CONTACT ── */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .contact-text .big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-text .big em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .contact-text p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .contact-link-icon {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    min-width: 60px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-tag { animation-delay: 0.1s; }
+  .hero-name { animation-delay: 0.25s; }
+  .hero-headline { animation-delay: 0.4s; }
+  .hero-stats { animation-delay: 0.55s; }
+  .hero-cta { animation-delay: 0.7s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .achievements-grid { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr; }
+    .building-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .project-details { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">GB</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-line"></div>
+  <div class="hero-grid-line"></div>
+  <div class="hero-grid-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Project Manager & AI Operations Professional</div>
+    <h1 class="hero-name">Grusha<br><em>Bhatia</em></h1>
+    <p class="hero-headline">Building at the intersection of delivery excellence and AI-powered systems. 7 years of Big 4 programme management, now pivoting into AI operations and governance.</p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">7</span>
+        <span class="stat-label">Years Big 4</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">10</span>
+        <span class="stat-label">Concurrent F500 Accounts</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">200+</span>
+        <span class="stat-label">Hours Saved / Month</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">$1M</span>
+        <span class="stat-label">Budget Managed</span>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="mailto:grushabhatia@gmail.com" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">The <em>Journey</em></h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I spent 7 years making sure things get done, in environments where failure is not an option. Working across EY and KPMG in compliance operations and programme delivery, I owned the kind of work that has zero margin for error: cross-functional coordination, multi-stakeholder delivery, escalation management, and quality control at scale.</p>
+      <p>That instinct for <strong>precision and operational rigour</strong> is exactly what is needed in the AI era. AI does not replace operations professionals. It needs them. Someone has to define what the system does, govern what it outputs, catch what it misses, and own the outcome. That is the work I have been doing for years — I am now building the AI layer on top of it.</p>
+      <p>I hold the <strong>Claude Certified Architect credential from Anthropic</strong>, completed Google's AI Professional Certificate, and have actively built and deployed AI-powered tools. I am not just AI-curious. I am building.</p>
+    </div>
+
+    <div class="about-timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2019</div>
+        <div class="timeline-content">
+          <strong>KPMG — Analyst</strong>
+          <span>Started in BGV & compliance operations. Delivered 125% productivity against targets.</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2021</div>
+        <div class="timeline-content">
+          <strong>KPMG — Associate Consultant</strong>
+          <span>Promoted to Project Delivery & Quality Lead. Managed 12-analyst team. KUDOS Award.</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-content">
+          <strong>EY — Associate</strong>
+          <span>Built EY's BGV function from 0 to 1. Owned SOPs, workflows, and platform delivery.</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <div class="timeline-content">
+          <strong>EY — Senior Analyst</strong>
+          <span>Led automation initiative. 200+ hours saved monthly. 5 global F500 accounts.</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-content">
+          <strong>EY — Team Lead (Associate Consultant)</strong>
+          <span>20-member team. 10 concurrent F500 engagements. $1M budget accountability.</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-content">
+          <strong>Claude Certified Architect — Anthropic</strong>
+          <span>Active AI pivot. Building tools, pursuing AI governance and operations roles.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">What I've <em>Built</em></h2>
+  </div>
+
+  <!-- Project 1: Trading Signal Tool -->
+  <div class="project-card">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem; flex-wrap:wrap; gap:1rem;">
+      <div class="project-tag">AI — Personal Project</div>
+      <div class="status-live">Phase 1 Live</div>
+    </div>
+    <h3 class="project-title">AI-Powered Trading Signal Tool</h3>
+    <p class="project-desc">Built an end-to-end AI-powered system that analyses Nifty and Sensex market levels in real time and generates automated buy/sell alerts via Telegram with entry price, target, and stop-loss values. Designed and shipped the full pipeline: data ingestion, signal generation model, and automated delivery. Phase 2 (full execution automation) in active development.</p>
+
+    <div class="project-details">
+      <div class="detail-item">
+        <strong>What I Owned</strong>
+        <span>End-to-end: from data ingestion architecture to signal logic to Telegram delivery pipeline</span>
+      </div>
+      <div class="detail-item">
+        <strong>Status</strong>
+        <span>Phase 1 live and running. Phase 2 in development.</span>
+      </div>
+      <div class="detail-item">
+        <strong>What This Shows</strong>
+        <span>AI system design, API integration, automation pipeline build, product ownership from zero</span>
+      </div>
+    </div>
+
+    <div class="project-tags">
+      <span class="tag">AI Pipeline Design</span>
+      <span class="tag">Automation</span>
+      <span class="tag">API Integration</span>
+      <span class="tag">Real-Time Data</span>
+      <span class="tag">Telegram Bot</span>
+      <span class="tag">0-to-1 Build</span>
+    </div>
+  </div>
+
+  <!-- Project 2: BGV Function Build -->
+  <div class="project-card">
+    <div class="project-tag">Operations — EY</div>
+    <h3 class="project-title">Built EY's BGV Function from 0 to 1</h3>
+    <p class="project-desc">Played a foundational role in scaling EY's Background Verification function from inception. Owned SOP creation, department structuring, and workflow design. Coordinated the end-to-end development of a proprietary internal software platform and led process automation initiatives that replaced manual operations with scalable, low-intervention systems.</p>
+
+    <div class="project-details">
+      <div class="detail-item">
+        <strong>Starting Point</strong>
+        <span>No function, no process, no platform. Built from a blank sheet.</span>
+      </div>
+      <div class="detail-item">
+        <strong>Delivered</strong>
+        <span>Full operating model: SOPs, workflows, proprietary platform, team structure</span>
+      </div>
+      <div class="detail-item">
+        <strong>Outcome</strong>
+        <span>Scalable, compliant BGV operation serving Fortune 500 clients with zero go-live gaps</span>
+      </div>
+    </div>
+
+    <div class="project-tags">
+      <span class="tag">0-to-1 Build</span>
+      <span class="tag">Process Design</span>
+      <span class="tag">Platform Delivery</span>
+      <span class="tag">Compliance</span>
+      <span class="tag">SOP Creation</span>
+    </div>
+  </div>
+
+  <!-- Project 3: Automation Initiative -->
+  <div class="project-card">
+    <div class="project-tag">Automation — EY</div>
+    <h3 class="project-title">Automation Initiative: 200+ Hours Saved Monthly</h3>
+    <p class="project-desc">Identified a high-volume manual workflow consuming significant analyst capacity. Led the end-to-end automation initiative: mapped existing processes, identified bottlenecks, coordinated the build with IT and operations teams, tested, and deployed. Delivered measurable results within a regulated Fortune 500 environment.</p>
+
+    <div class="project-details">
+      <div class="detail-item">
+        <strong>Effort Reduction</strong>
+        <span>60% reduction in manual analyst effort</span>
+      </div>
+      <div class="detail-item">
+        <strong>Speed Improvement</strong>
+        <span>40% reduction in turnaround time</span>
+      </div>
+      <div class="detail-item">
+        <strong>Hours Saved</strong>
+        <span>200+ analyst hours per month, consistently</span>
+      </div>
+    </div>
+
+    <div class="project-tags">
+      <span class="tag">Process Automation</span>
+      <span class="tag">Workflow Design</span>
+      <span class="tag">Cross-Functional Delivery</span>
+      <span class="tag">ROI Analysis</span>
+      <span class="tag">Change Management</span>
+    </div>
+  </div>
+
+  <!-- Coming Soon -->
+  <div class="coming-soon-card">
+    <div class="cs-icon">⚗️</div>
+    <div>
+      <h3 class="cs-title">AI Governance & Safety Work — Coming Soon</h3>
+      <p class="cs-desc">Currently building expertise and portfolio evidence in AI governance, responsible AI principles, and safety frameworks. This section will be updated as projects are completed. Actively studying NIST AI RMF, GDPR/CCPA, and ethical AI deployment in enterprise environments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">By the <em>Numbers</em></h2>
+  </div>
+
+  <div class="achievements-grid">
+    <div class="achievement-item">
+      <div class="achievement-number">10</div>
+      <div class="achievement-label">Concurrent Fortune 500 Engagements</div>
+      <div class="achievement-context">Managed simultaneously as Team Lead at EY, maintaining 100% compliance and 95% client satisfaction across all accounts.</div>
+    </div>
+    <div class="achievement-item">
+      <div class="achievement-number">200+</div>
+      <div class="achievement-label">Analyst Hours Saved Per Month</div>
+      <div class="achievement-context">Delivered through automation initiative: 60% reduction in manual effort, 40% faster turnaround time.</div>
+    </div>
+    <div class="achievement-item">
+      <div class="achievement-number">$1M</div>
+      <div class="achievement-label">Budget Managed</div>
+      <div class="achievement-context">Full budget accountability across 5 global Fortune 500 client accounts, including planning, tracking, and delivery sign-off.</div>
+    </div>
+    <div class="achievement-item">
+      <div class="achievement-number">20%</div>
+      <div class="achievement-label">Operational Efficiency Improvement</div>
+      <div class="achievement-context">Through data-driven process redesign presented to senior global leadership across Fortune 500 accounts.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Credentials & <em>Certifications</em></h2>
+  </div>
+
+  <div class="certs-grid">
+    <div class="cert-item cert-highlight">
+      <div class="cert-issuer">Anthropic</div>
+      <div class="cert-name">Claude Certified Architect</div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-item cert-highlight">
+      <div class="cert-issuer">Anthropic</div>
+      <div class="cert-name">AI Automation with Claude</div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-item cert-highlight">
+      <div class="cert-issuer">Anthropic</div>
+      <div class="cert-name">AI Fundamentals with Claude</div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-issuer">Google</div>
+      <div class="cert-name">Google AI Professional Certificate</div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-issuer">Google</div>
+      <div class="cert-name">Google AI Essentials</div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-issuer">DeepLearning.AI / Coursera</div>
+      <div class="cert-name">Generative AI for Everyone</div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-item cert-highlight">
+      <div class="cert-issuer">Scrum Alliance</div>
+      <div class="cert-name">Certified ScrumMaster (CSM)</div>
+      <div class="cert-year">2025</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-issuer">Coursera</div>
+      <div class="cert-name">Google Project Management Certificate</div>
+      <div class="cert-year">2025</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-issuer">PMI — In Progress</div>
+      <div class="cert-name">PMP — Project Management Professional</div>
+      <div class="cert-year">2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENTLY BUILDING -->
+<section id="building">
+  <div class="section-header">
+    <span class="section-number">05</span>
+    <h2 class="section-title">Currently <em>Building</em></h2>
+  </div>
+
+  <div class="building-grid">
+    <div class="building-item">
+      <div class="building-badge">In Progress</div>
+      <div class="building-icon">🏛️</div>
+      <div class="building-title">AI Governance Expertise</div>
+      <div class="building-desc">Studying NIST AI Risk Management Framework, GDPR/CCPA implications for AI systems, and responsible AI deployment in enterprise environments.</div>
+    </div>
+    <div class="building-item">
+      <div class="building-badge">In Progress</div>
+      <div class="building-icon">⚖️</div>
+      <div class="building-title">AI Safety & Ethics Frameworks</div>
+      <div class="building-desc">Building practical knowledge of bias monitoring, model transparency, explainability requirements, and acceptable use policy design for AI systems.</div>
+    </div>
+    <div class="building-item">
+      <div class="building-badge">Active</div>
+      <div class="building-icon">🚀</div>
+      <div class="building-title">Trading Signal Tool — Phase 2</div>
+      <div class="building-desc">Extending Phase 1 (live alert generation) to full execution automation. Building the decision layer that converts signals into automated trade instructions.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-text">
+      <p class="big">Let's build something <em>meaningful</em> together.</p>
+      <p>I am actively exploring roles at the intersection of AI operations, programme management, and AI governance. Open to opportunities in India and internationally.</p>
+      <a href="mailto:grushabhatia@gmail.com" class="btn-primary">Send a Message</a>
+    </div>
+
+    <div class="contact-links">
+      <a href="mailto:grushabhatia@gmail.com" class="contact-link">
+        <span class="contact-link-icon">Email</span>
+        grushabhatia@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/grushab" target="_blank" class="contact-link">
+        <span class="contact-link-icon">LinkedIn</span>
+        linkedin.com/in/grushab
+      </a>
+      <div class="contact-link" style="cursor:default;">
+        <span class="contact-link-icon">Location</span>
+        Pune, India — Open to Relocation
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Grusha Bhatia</span>
+  <span>Project Manager & AI Operations Professional</span>
+  <span>Mumbai, India</span>
+</footer>
+
+</body>
+</html>
