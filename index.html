@@ -229,7 +229,7 @@ section,article{overflow-wrap:anywhere}
 
 <section id="skills" style="max-width:1200px;margin:0 auto;padding:100px 40px 40px;scroll-margin-top:70px">
  <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:36px"><span style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">05</span><h2 style="margin:0;font-weight:400;font-size:clamp(36px,5vw,52px);line-height:1.05">Skills &amp; <span style="font-style:italic;color:var(--color-accent)">tools</span></h2></div>
- <p style="max-width:760px;margin:0 0 28px;font-size:15px;color:var(--color-neutral-700)">Professional delivery and operational capabilities, alongside applied AI skills and developing AI governance knowledge.</p>
+ <p style="max-width:760px;margin:0 0 28px;font-size:15px;color:var(--color-neutral-700)">What I can do, grouped by focus. Each group links to the work where I used it.</p>
  <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1px;background:var(--color-divider);border:1px solid var(--color-divider)">
   <sc-for list="{{skillGroups}}" as="g" hint-placeholder-count="6">
    <div style="background:var(--color-bg);padding:26px 24px;min-width:0">
@@ -237,6 +237,7 @@ section,article{overflow-wrap:anywhere}
     <div style="display:flex;flex-wrap:wrap;gap:7px">
      <sc-for list="{{g.items}}" as="skill" hint-placeholder-count="6"><span class="tag tag-outline chip" style="white-space:normal;line-height:1.45">{{skill}}</span></sc-for>
     </div>
+    <sc-if value="{{g.hasProof}}" hint-placeholder-val="{{ true }}"><div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--color-divider);font-size:13.5px"><span style="font-family:var(--font-mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--color-accent)">Used in</span><div style="margin-top:8px;display:flex;flex-direction:column;gap:4px"><sc-for list="{{g.proof}}" as="u" hint-placeholder-count="2"><a href="#work" sc-camel-on-click="{{u.open}}" style="color:var(--color-text)" style-hover="color:var(--color-accent)">{{u.label}} →</a></sc-for></div></div></sc-if>
    </div>
   </sc-for>
  </div>
@@ -612,7 +613,17 @@ class Component extends DCLogic {
       return {title, count: items.length, items};
     });
     const filters = [['all','All'],...statusGroups].map(([k,l]) => ({label:l,active:f===k,idle:f!==k,pick:()=>this.setState({f:k})}));
-    const skillGroups = [{"title": "Program & project delivery", "items": ["Program and project management", "Delivery governance", "Agile (Scrum / Kanban)", "Risk and issue management", "Stakeholder management", "Cross-functional coordination", "Change management"]}, {"title": "Strategy & operations", "items": ["Process improvement", "Resource and work allocation", "Budget and cost tracking", "KPI and SLA monitoring", "Escalation management", "Performance management", "Operational reporting"]}, {"title": "Risk & compliance operations", "items": ["Background verification (BGV)", "Compliance operations", "Operational risk and controls", "Quality assurance", "SOP development", "Governance documentation", "Exception management", "Third-party risk management (TPRM)"]}, {"title": "AI governance · applied learning", "items": ["AI use-case inventory", "AI risk and impact assessment", "Human oversight design", "Vendor due diligence", "Control mapping", "NIST AI RMF", "EU AI Act", "ISO/IEC 42001"]}, {"title": "Applied AI & automation", "items": ["AI workflow design", "AI agents", "MCP connectors", "Prompt engineering", "Agentic workflows", "No-code automation", "UAT and acceptance criteria"]}, {"title": "Tools & analytics", "items": ["Power BI", "Microsoft Excel", "Jira", "Asana", "Confluence", "Notion", "Claude", "Claude Code"]}];
+    const P = (label, open) => ({ label, open });
+    const oc = (i) => (e) => { e.preventDefault(); this.openCase(i); };
+    const og = (e) => { e.preventDefault(); this.go('case'); };
+    const skillGroups = [
+      { title: 'AI governance · applied learning', items: ['AI use-case inventory', 'AI risk and impact assessment', 'Human oversight design', 'Control mapping', 'NIST AI RMF, EU AI Act, ISO/IEC 42001'], proof: [P('AI governance simulation', oc(2)), P('Governed AI agent system', og)] },
+      { title: 'Program & project delivery', items: ['Program and project management', 'Delivery governance', 'Agile (Scrum / Kanban)', 'Risk and issue management', 'Stakeholder management'], proof: [P('Delivery governance across 10 engagements', oc(4)), P('Automation initiative', oc(1))] },
+      { title: 'Risk & compliance operations', items: ['Background verification (BGV)', 'Third-party risk management (TPRM)', 'Operational risk and controls', 'SOP development'], proof: [P('Delivery governance across 10 engagements', oc(4))] },
+      { title: 'Strategy & operations', items: ['Process improvement', 'KPI and SLA monitoring', 'Budget and cost tracking', 'Escalation management'], proof: [P('Automation initiative', oc(1)), P('Delivery governance across 10 engagements', oc(4))] },
+      { title: 'Applied AI & automation', items: ['AI agent workflows', 'MCP connectors', 'Prompt engineering', 'No-code automation'], proof: [P('Governed AI agent system', og), P('Trading and investment platform', oc(3))] },
+      { title: 'Tools & analytics', items: ['Power BI', 'Microsoft Excel', 'Jira and Asana', 'Notion', 'Claude and Claude Code'], proof: [] }
+    ].map(g => ({ ...g, hasProof: g.proof.length > 0 }));
         const cases = [
       { area: 'Program Management · Operations', kind: 'Professional experience', title: 'Automating a high-volume compliance operation', text: 'Process automation in a regulated Fortune 500 environment: 60% less manual effort, 40% faster turnaround and 200+ analyst hours saved each month.', cta: 'Read case study', deliv: ['Process map', 'Business case', 'SOPs', 'Automated workflows', 'KPI and SLA tracking'], href: '#top', open: (e) => { e.preventDefault(); this.openCase(1); } },
       {"area": "Program Management · Operations", "kind": "Professional experience", "title": "Leading delivery governance across concurrent BGV engagements", "text": "Resource and work allocation, escalation management, SLA recovery, performance dashboards, delivery reviews and budget tracking.", "cta": "Read case study", "deliv": ["SLA tracking", "Resource allocation", "Power BI / Excel reporting", "Budget governance"], "href": "#top", open: (e) => { e.preventDefault(); this.openCase(4); } },
