@@ -1,1086 +1,762 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grusha Bhatia — Project Manager & AI Operations</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0a0a0a;
-    --surface: #111111;
-    --border: #1e1e1e;
-    --accent: #c8a96e;
-    --accent-soft: rgba(200, 169, 110, 0.12);
-    --text: #e8e4de;
-    --text-muted: #6b6560;
-    --text-dim: #3a3530;
-    --white: #ffffff;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-
-  /* ── NOISE TEXTURE OVERLAY ── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 1000;
-    opacity: 0.4;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 1.5rem 4rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-    background: rgba(10,10,10,0.92);
-    backdrop-filter: blur(12px);
-  }
-
-  .nav-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    color: var(--accent);
-    letter-spacing: 0.05em;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2.5rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--accent); }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 8rem 4rem 4rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-grid-line {
-    position: absolute;
-    top: 0; bottom: 0;
-    width: 1px;
-    background: var(--border);
-  }
-  .hero-grid-line:nth-child(1) { left: 25%; }
-  .hero-grid-line:nth-child(2) { left: 50%; }
-  .hero-grid-line:nth-child(3) { left: 75%; }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 900px;
-  }
-
-  .hero-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--accent);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .hero-tag::before {
-    content: '';
-    display: inline-block;
-    width: 32px;
-    height: 1px;
-    background: var(--accent);
-  }
-
-  .hero-name {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3.5rem, 7vw, 6.5rem);
-    font-weight: 700;
-    line-height: 1.05;
-    color: var(--white);
-    margin-bottom: 1.5rem;
-  }
-
-  .hero-name em {
-    font-style: italic;
-    color: var(--accent);
-  }
-
-  .hero-headline {
-    font-size: 1.15rem;
-    color: var(--text-muted);
-    font-weight: 300;
-    max-width: 560px;
-    line-height: 1.8;
-    margin-bottom: 3rem;
-  }
-
-  .hero-stats {
-    display: flex;
-    gap: 3rem;
-    margin-bottom: 3rem;
-  }
-
-  .stat {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-
-  .stat-number {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .hero-cta {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    padding: 0.85rem 2rem;
-    background: var(--accent);
-    color: var(--bg);
-    border: none;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    text-decoration: none;
-    transition: opacity 0.2s;
-    display: inline-block;
-  }
-
-  .btn-primary:hover { opacity: 0.85; }
-
-  .btn-outline {
-    padding: 0.85rem 2rem;
-    background: transparent;
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.2s;
-    display: inline-block;
-  }
-
-  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-
-  .hero-scroll {
-    position: absolute;
-    bottom: 3rem;
-    right: 4rem;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.68rem;
-    color: var(--text-dim);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    writing-mode: vertical-rl;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .hero-scroll::after {
-    content: '';
-    display: block;
-    width: 1px;
-    height: 60px;
-    background: var(--text-dim);
-  }
-
-  /* ── SECTIONS ── */
-  section {
-    padding: 7rem 4rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .section-header {
-    display: flex;
-    align-items: baseline;
-    gap: 1.5rem;
-    margin-bottom: 4rem;
-  }
-
-  .section-number {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.68rem;
-    color: var(--text-dim);
-    letter-spacing: 0.15em;
-  }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 400;
-    color: var(--white);
-  }
-
-  .section-title em {
-    font-style: italic;
-    color: var(--accent);
-  }
-
-  /* ── ABOUT ── */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6rem;
-    align-items: start;
-  }
-
-  .about-text p {
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    line-height: 1.85;
-    margin-bottom: 1.5rem;
-  }
-
-  .about-text p strong {
-    color: var(--text);
-    font-weight: 500;
-  }
-
-  .about-timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .timeline-item {
-    display: grid;
-    grid-template-columns: 80px 1fr;
-    gap: 1.5rem;
-    padding: 1.5rem 0;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-  }
-
-  .timeline-year {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-    padding-top: 0.2rem;
-  }
-
-  .timeline-content strong {
-    display: block;
-    color: var(--text);
-    font-size: 0.9rem;
-    font-weight: 500;
-    margin-bottom: 0.25rem;
-  }
-
-  .timeline-content span {
-    color: var(--text-muted);
-    font-size: 0.82rem;
-  }
-
-  /* ── PROJECTS ── */
-  .project-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 3rem;
-    margin-bottom: 1.5rem;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s;
-  }
-
-  .project-card:hover { border-color: var(--accent); }
-
-  .project-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, var(--accent), transparent);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-
-  .project-card:hover::before { opacity: 1; }
-
-  .project-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--accent);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-
-  .project-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 1rem;
-  }
-
-  .project-desc {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    line-height: 1.8;
-    margin-bottom: 2rem;
-    max-width: 680px;
-  }
-
-  .project-details {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-    padding: 1.5rem;
-    background: rgba(0,0,0,0.3);
-    border: 1px solid var(--border);
-  }
-
-  .detail-item strong {
-    display: block;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--text-dim);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 0.4rem;
-  }
-
-  .detail-item span {
-    color: var(--text);
-    font-size: 0.88rem;
-  }
-
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .tag {
-    padding: 0.3rem 0.8rem;
-    border: 1px solid var(--border);
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-  }
-
-  .status-live {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    color: #4ade80;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .status-live::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    background: #4ade80;
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-
-  /* ── COMING SOON CARD ── */
-  .coming-soon-card {
-    background: var(--surface);
-    border: 1px dashed var(--border);
-    padding: 3rem;
-    display: flex;
-    gap: 2rem;
-    align-items: flex-start;
-  }
-
-  .cs-icon {
-    font-size: 2rem;
-    flex-shrink: 0;
-  }
-
-  .cs-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    color: var(--text-muted);
-    margin-bottom: 0.75rem;
-  }
-
-  .cs-desc {
-    color: var(--text-dim);
-    font-size: 0.9rem;
-    line-height: 1.7;
-  }
-
-  /* ── ACHIEVEMENTS ── */
-  .achievements-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5px;
-    background: var(--border);
-  }
-
-  .achievement-item {
-    background: var(--bg);
-    padding: 2.5rem;
-    position: relative;
-  }
-
-  .achievement-number {
-    font-family: 'Playfair Display', serif;
-    font-size: 3rem;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
-    margin-bottom: 0.5rem;
-  }
-
-  .achievement-label {
-    color: var(--text);
-    font-size: 0.95rem;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-  }
-
-  .achievement-context {
-    color: var(--text-muted);
-    font-size: 0.82rem;
-    line-height: 1.6;
-  }
-
-  /* ── CERTIFICATIONS ── */
-  .certs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-  }
-
-  .cert-item {
-    background: var(--bg);
-    padding: 1.75rem 2rem;
-    transition: background 0.2s;
-  }
-
-  .cert-item:hover { background: var(--surface); }
-
-  .cert-issuer {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.62rem;
-    color: var(--accent);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 0.4rem;
-  }
-
-  .cert-name {
-    color: var(--text);
-    font-size: 0.88rem;
-    font-weight: 400;
-    line-height: 1.4;
-    margin-bottom: 0.3rem;
-  }
-
-  .cert-year {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--text-dim);
-  }
-
-  .cert-highlight {
-    background: var(--accent-soft) !important;
-    border-left: 2px solid var(--accent);
-  }
-
-  /* ── BUILDING ── */
-  .building-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-
-  .building-item {
-    padding: 2rem;
-    border: 1px solid var(--border);
-    position: relative;
-  }
-
-  .building-icon {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .building-title {
-    color: var(--text);
-    font-size: 0.95rem;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-  }
-
-  .building-desc {
-    color: var(--text-muted);
-    font-size: 0.82rem;
-    line-height: 1.6;
-  }
-
-  .building-badge {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.58rem;
-    color: var(--text-dim);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    border: 1px solid var(--border);
-    padding: 0.2rem 0.5rem;
-  }
-
-  /* ── CONTACT ── */
-  .contact-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6rem;
-    align-items: center;
-  }
-
-  .contact-text .big {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    font-weight: 400;
-    color: var(--white);
-    line-height: 1.2;
-    margin-bottom: 1.5rem;
-  }
-
-  .contact-text .big em {
-    font-style: italic;
-    color: var(--accent);
-  }
-
-  .contact-text p {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    line-height: 1.8;
-    margin-bottom: 2rem;
-  }
-
-  .contact-links {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: color 0.2s;
-    padding: 1rem 1.5rem;
-    border: 1px solid var(--border);
-    transition: all 0.2s;
-  }
-
-  .contact-link:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .contact-link-icon {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    min-width: 60px;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    padding: 2rem 4rem;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  footer span {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--text-dim);
-    letter-spacing: 0.1em;
-  }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-content > * {
-    animation: fadeUp 0.8s ease forwards;
-    opacity: 0;
-  }
-
-  .hero-tag { animation-delay: 0.1s; }
-  .hero-name { animation-delay: 0.25s; }
-  .hero-headline { animation-delay: 0.4s; }
-  .hero-stats { animation-delay: 0.55s; }
-  .hero-cta { animation-delay: 0.7s; }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 768px) {
-    nav { padding: 1.2rem 1.5rem; }
-    .nav-links { display: none; }
-    .hero { padding: 6rem 1.5rem 4rem; }
-    section { padding: 4rem 1.5rem; }
-    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
-    .achievements-grid { grid-template-columns: 1fr; }
-    .certs-grid { grid-template-columns: 1fr; }
-    .building-grid { grid-template-columns: 1fr; }
-    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
-    .project-details { grid-template-columns: 1fr; }
-    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
-    footer { flex-direction: column; gap: 1rem; text-align: center; }
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grusha Bhatia | AI governance and program delivery</title>
+<meta name="description" content="Grusha Bhatia: AI governance grounded in operational delivery. 7 years at EY and KPMG. Program delivery, strategy and operations, AI governance.">
+<meta property="og:title" content="Grusha Bhatia | AI governance and program delivery">
+<meta property="og:description" content="7 years of regulated delivery at EY and KPMG. Case studies, a 14-deliverable AI governance simulation, and an AI agent system built with human control.">
+<meta property="og:type" content="website">
+<script src="./support.js"></script>
 </head>
 <body>
+<x-dc>
+<helmet>
+<title>Grusha Bhatia | Project &amp; Program Delivery</title>
+<link rel="stylesheet" href="ds/styles.css">
+<script src="ds/_ds_bundle.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+--color-bg:#0a0a0a;--color-surface:#0f0f0f;--color-text:#e8e4de;--color-accent:#c8a96e;--color-divider:#1e1e1e;
+--color-neutral-100:#121110;--color-neutral-200:#1e1e1e;--color-neutral-300:#2a2724;--color-neutral-400:#4a453f;--color-neutral-500:#6d675f;--color-neutral-600:#8f877c;--color-neutral-700:#a39b90;--color-neutral-800:#c9c2b8;--color-neutral-900:#e8e4de;
+--color-accent-100:#121110;--color-accent-200:#1e1b16;--color-accent-300:#3a3226;--color-accent-400:#8a7447;--color-accent-500:#a38650;--color-accent-600:#b8995c;--color-accent-700:#c8a96e;--color-accent-800:#d6bb87;--color-accent-900:#c8a96e;
+--font-heading:'Playfair Display',Georgia,serif;--font-heading-weight:400;--font-body:'DM Sans',system-ui,sans-serif;--font-mono:'DM Mono',ui-monospace,monospace}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)}
+a{color:var(--color-accent);text-decoration:none}
+a:hover{color:var(--color-accent)}
+.blueprint>.corner{display:none}
+.tag{font-family:var(--font-mono);font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:0}
+.tag-accent{background:transparent;color:var(--color-accent);border:1px solid var(--color-accent)}
+.tag-neutral,.tag-outline{background:transparent;color:var(--color-neutral-700);border:1px solid var(--color-neutral-300)}
+.tag.chip{text-transform:none;letter-spacing:0}
+.st{font-family:var(--font-mono);font-size:12px}
+.st-done{color:var(--color-neutral-700)}
+.st-prog{color:var(--color-accent)}
+.btn-secondary{border-color:var(--color-neutral-300)}
+.table th{font-family:var(--font-mono);font-weight:400;font-size:11.5px;letter-spacing:1px;color:var(--color-neutral-600)}
+.statcell:first-child{border-left:0!important;padding-left:0!important}
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">GB</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#achievements">Achievements</a></li>
-    <li><a href="#certifications">Certifications</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+#work [data-stagger]>*:nth-child(3){order:-2}
+#work [data-stagger]>*:nth-child(4){order:-1}
+@media(max-width:720px){
+header nav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;gap:22px!important;white-space:nowrap;padding-bottom:6px;scrollbar-width:none}
+header nav::-webkit-scrollbar{display:none}
+header>div:last-child{padding:14px 20px!important;gap:12px!important}
+.statcell{border-left:0!important;padding-left:0!important;border-top:1px solid var(--color-divider)}
+.statcell:first-child{border-top:0}
+section,article{overflow-wrap:anywhere}
+}
+</style>
+<meta name="description" content="Grusha Bhatia: AI governance grounded in operational delivery. 7 years at EY and KPMG. Program delivery, strategy and operations, AI governance.">
+<meta property="og:title" content="Grusha Bhatia | AI governance and program delivery">
+<meta property="og:description" content="7 years of regulated delivery at EY and KPMG. Case studies, a 14-deliverable AI governance simulation, and an AI agent system built with human control.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23c8a96e' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='24' text-anchor='middle' fill='%23c8a96e'%3EGB%3C/text%3E%3C/svg%3E">
+</helmet>
+<div style="background:transparent;color:var(--color-text);font-family:var(--font-body);font-size:16px;line-height:1.65;min-height:100vh">
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-grid-line"></div>
-  <div class="hero-grid-line"></div>
-  <div class="hero-grid-line"></div>
+<header style="border-bottom:1px solid var(--color-divider);position:sticky;top:0;z-index:5;background:var(--color-bg)">
+ <div ref="{{progRef}}" style="position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--color-accent);transform-origin:0 50%;transform:scaleX(0);pointer-events:none"></div>
+ <div style="max-width:1200px;margin:0 auto;padding:18px 40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+  <a href="#top" sc-camel-on-click="{{goHome}}" style="display:flex;align-items:center;gap:12px;color:var(--color-text)">
+   <span style="width:38px;height:38px;border:1px solid var(--color-accent);border-radius:50%;display:grid;place-items:center;font-family:var(--font-heading);font-size:15px;color:var(--color-accent)">GB</span>
+   <span style="font-size:14px;letter-spacing:.3px">Grusha Bhatia</span>
+  </a>
+  <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+   <nav style="display:flex;gap:30px;flex-wrap:wrap;font-size:14px">
+    <a data-nav="about" href="#about" style="color:var(--color-neutral-700)" style-hover="color:var(--color-text)">About</a>
+    <a data-nav="streams" href="#streams" style="color:var(--color-neutral-700)" style-hover="color:var(--color-text)">Practice</a>
+    <a data-nav="work" href="#work" style="color:var(--color-neutral-700)" style-hover="color:var(--color-text)">Case studies</a>
+    <a data-nav="journey" href="#journey" style="color:var(--color-neutral-700)" style-hover="color:var(--color-text)">Journey</a>
+    <a data-nav="skills" href="#skills" style="color:var(--color-neutral-700)" style-hover="color:var(--color-text)">Skills</a>
+    <a data-nav="credentials" href="#credentials" style="color:var(--color-neutral-700)" style-hover="color:var(--color-text)">Credentials</a>
+    <a data-nav="contact" href="#contact" style="color:var(--color-accent)">Contact</a>
+   </nav>
+  </sc-if>
+  <sc-if value="{{isCase}}" hint-placeholder-val="{{ false }}">
+   <a href="#work" sc-camel-on-click="{{goHome}}" style="font-size:14px;color:var(--color-neutral-700)" style-hover="color:var(--color-text)">← All case studies</a>
+  </sc-if>
+ </div>
+</header>
 
-  <div class="hero-content">
-    <div class="hero-tag">Project Manager & AI Operations Professional</div>
-    <h1 class="hero-name">Grusha<br><em>Bhatia</em></h1>
-    <p class="hero-headline">Building at the intersection of delivery excellence and AI-powered systems. 7 years of Big 4 programme management, now pivoting into AI operations and governance.</p>
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
 
-    <div class="hero-stats">
-      <div class="stat">
-        <span class="stat-number">7</span>
-        <span class="stat-label">Years Big 4</span>
-      </div>
-      <div class="stat">
-        <span class="stat-number">10</span>
-        <span class="stat-label">Concurrent F500 Accounts</span>
-      </div>
-      <div class="stat">
-        <span class="stat-number">200+</span>
-        <span class="stat-label">Hours Saved / Month</span>
-      </div>
-      <div class="stat">
-        <span class="stat-number">$1M</span>
-        <span class="stat-label">Budget Managed</span>
-      </div>
-    </div>
-
-    <div class="hero-cta">
-      <a href="#projects" class="btn-primary">View My Work</a>
-      <a href="mailto:grushabhatia@gmail.com" class="btn-outline">Get In Touch</a>
-    </div>
+<section id="top" ref="{{heroRef}}" style="max-width:1200px;margin:0 auto;padding:110px 40px 80px;position:relative">
+ <div style="display:flex;flex-wrap:wrap;gap:64px;align-items:center;justify-content:space-between">
+ <div style="flex:1 1 560px;min-width:0">
+ <p style="margin:0 0 30px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--color-accent);text-wrap:pretty">AI governance · Program delivery · Compliance operations</p>
+ <h1 style="margin:0;font-family:var(--font-heading);font-weight:400;font-size:clamp(52px,6.6vw,96px);line-height:.98;letter-spacing:-2px">Grusha <span style="font-style:italic;color:var(--color-accent)">Bhatia</span></h1>
+<p style="margin:22px 0 0;font-family:var(--font-heading);font-size:clamp(22px,2.4vw,30px);line-height:1.25;color:var(--color-neutral-800)">AI governance, grounded in <span style="font-style:italic;color:var(--color-accent)">operational delivery.</span></p>
+ <div style="display:flex;flex-direction:column;gap:32px;align-items:flex-start;margin-top:40px">
+  <div style="max-width:640px">
+   <p style="margin:0;font-size:19px;line-height:1.6;font-weight:300;color:var(--color-neutral-800);text-wrap:pretty">I apply operational discipline to AI governance. Seven years at EY and KPMG running regulated, high-volume compliance work for Fortune 500 clients, including building EY's background verification function from the ground up, taught me how controls hold up in practice. I now bring that to AI governance and human-supervised AI workflows.</p>
+   <p style="margin:18px 0 0;display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--color-neutral-700)"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-accent);display:inline-block;flex:none"></span>Open to: AI governance · program delivery · PMO · strategy &amp; ops · founder's office</p>
   </div>
-
-  <div class="hero-scroll">Scroll to explore</div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+   <a class="btn" href="downloads/Grusha_Bhatia_CV.pdf" download="Grusha_Bhatia_CV.pdf" style="background:var(--color-accent);border:1px solid var(--color-accent);color:var(--color-bg);padding:14px 24px;font-family:var(--font-body);font-size:14px;font-weight:500;letter-spacing:.3px" style-hover="background:var(--color-accent-800)">Download CV</a>
+   <a class="btn" href="https://topmate.io/grusha_bhatia" style="border:1px solid var(--color-accent);color:var(--color-accent);padding:14px 24px;font-family:var(--font-body);font-size:14px;letter-spacing:.3px;transition:background .2s,color .2s" style-hover="background:var(--color-accent);color:var(--color-bg)">Book a call</a>
+   <a href="#work" style="padding:14px 6px;font-size:14px;color:var(--color-neutral-700)" style-hover="color:var(--color-text)">See case studies →</a>
+  </div>
+ </div>
+ </div>
+ <figure style="flex:0 1 340px;min-width:240px;margin:0;position:relative">
+  <img src="uploads/headshot.jpg" alt="Professional portrait of Grusha Bhatia" style="position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border:1px solid var(--color-divider)">
+ </figure>
+ </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-header">
-    <span class="section-number">01</span>
-    <h2 class="section-title">The <em>Journey</em></h2>
-  </div>
-
-  <div class="about-grid">
-    <div class="about-text">
-      <p>I spent 7 years making sure things get done, in environments where failure is not an option. Working across EY and KPMG in compliance operations and programme delivery, I owned the kind of work that has zero margin for error: cross-functional coordination, multi-stakeholder delivery, escalation management, and quality control at scale.</p>
-      <p>That instinct for <strong>precision and operational rigour</strong> is exactly what is needed in the AI era. AI does not replace operations professionals. It needs them. Someone has to define what the system does, govern what it outputs, catch what it misses, and own the outcome. That is the work I have been doing for years — I am now building the AI layer on top of it.</p>
-      <p>I hold the <strong>Claude Certified Architect credential from Anthropic</strong>, completed Google's AI Professional Certificate, and have actively built and deployed AI-powered tools. I am not just AI-curious. I am building.</p>
-    </div>
-
-    <div class="about-timeline">
-      <div class="timeline-item">
-        <div class="timeline-year">2019</div>
-        <div class="timeline-content">
-          <strong>KPMG — Analyst</strong>
-          <span>Started in BGV & compliance operations. Delivered 125% productivity against targets.</span>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2021</div>
-        <div class="timeline-content">
-          <strong>KPMG — Associate Consultant</strong>
-          <span>Promoted to Project Delivery & Quality Lead. Managed 12-analyst team. KUDOS Award.</span>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2022</div>
-        <div class="timeline-content">
-          <strong>EY — Associate</strong>
-          <span>Built EY's BGV function from 0 to 1. Owned SOPs, workflows, and platform delivery.</span>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2023</div>
-        <div class="timeline-content">
-          <strong>EY — Senior Analyst</strong>
-          <span>Led automation initiative. 200+ hours saved monthly. 5 global F500 accounts.</span>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2025</div>
-        <div class="timeline-content">
-          <strong>EY — Team Lead (Associate Consultant)</strong>
-          <span>20-member team. 10 concurrent F500 engagements. $1M budget accountability.</span>
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">2026</div>
-        <div class="timeline-content">
-          <strong>Claude Certified Architect — Anthropic</strong>
-          <span>Active AI pivot. Building tools, pursuing AI governance and operations roles.</span>
-        </div>
-      </div>
-    </div>
-  </div>
+<section style="max-width:1200px;margin:0 auto;padding:0 40px">
+ <div data-stagger="" data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider)">
+  <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+   <div class="statcell" style="padding:28px 24px;border-left:1px solid var(--color-divider)">
+    <div style="font-family:var(--font-heading);font-weight:400;font-size:46px;line-height:1;color:var(--color-accent)">{{s.v}}</div>
+    <div style="margin-top:10px;font-size:13.5px;color:var(--color-neutral-700)">{{s.l}}</div>
+   </div>
+  </sc-for>
+ </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-header">
-    <span class="section-number">02</span>
-    <h2 class="section-title">What I've <em>Built</em></h2>
+<section style="max-width:1200px;margin:0 auto;padding:72px 40px 0">
+ <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:28px">
+  <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--color-accent)">What colleagues and managers say</div>
+  <a href="https://linkedin.com/in/grushab" style="font-family:var(--font-mono);font-size:12px;letter-spacing:.8px;text-transform:uppercase">All recommendations on LinkedIn →</a>
+ </div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--color-divider);border:1px solid var(--color-divider)">
+  <figure style="margin:0;background:var(--color-bg);padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+   <blockquote style="margin:0;font-family:var(--font-heading);font-size:19px;line-height:1.45;color:var(--color-text)">“She naturally takes ownership, keeps things moving, and is someone the team genuinely looks to for direction when things get busy.”</blockquote>
+   <figcaption style="font-size:13.5px;color:var(--color-neutral-700)"><span style="color:var(--color-text)">Pranay Bhosale</span><br>Associate Consultant, EY · worked on the same team · Dec 2025</figcaption>
+  </figure>
+  <figure style="margin:0;background:var(--color-bg);padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+   <blockquote style="margin:0;font-family:var(--font-heading);font-size:19px;line-height:1.45;color:var(--color-text)">“At KPMG, I reported to Grusha, who guided a team of 8 new joinees like me in building critical reports and understanding forensic processes in detail.”</blockquote>
+   <figcaption style="font-size:13.5px;color:var(--color-neutral-700)"><span style="color:var(--color-text)">Nandini Bagri</span><br>Senior Conference Producer, MarketsandMarkets · reported to Grusha directly · Dec 2025</figcaption>
+  </figure>
+  <figure style="margin:0;background:var(--color-bg);padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+   <blockquote style="margin:0;font-family:var(--font-heading);font-size:19px;line-height:1.45;color:var(--color-text)">“She consistently delivered her work on time and demonstrated strong ownership of her responsibilities.”</blockquote>
+   <figcaption style="font-size:13.5px;color:var(--color-neutral-700)"><span style="color:var(--color-text)">Mayank Bansal</span><br>Manager, Technology · managed Grusha directly · Jan 2026</figcaption>
+  </figure>
+  <figure style="margin:0;background:var(--color-bg);padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+   <blockquote style="margin:0;font-family:var(--font-heading);font-size:19px;line-height:1.45;color:var(--color-text)">“…hardworking, detail-oriented and consistently deliver productivity and quality results.”</blockquote>
+   <figcaption style="font-size:13.5px;color:var(--color-neutral-700)"><span style="color:var(--color-text)">Amrin Shaikh</span><br>Manager, Operations, BluCognition · managed Grusha directly · Dec 2025</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section id="about" style="max-width:1200px;margin:0 auto;padding:100px 40px 40px;scroll-margin-top:70px">
+ <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:40px"><span style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">01</span><h2 style="margin:0;font-weight:400;font-size:52px;line-height:1.05">About <span style="font-style:italic;color:var(--color-accent)">me</span></h2></div>
+ <div style="display:flex;flex-wrap:wrap;gap:56px">
+  <div style="flex:1 1 360px;min-width:0">
+   <p style="margin:0 0 16px;font-size:17px;font-weight:300;color:var(--color-neutral-800);text-wrap:pretty">I am a project and delivery professional with 7 years of experience across EY and KPMG, working at the intersection of program delivery, compliance operations and process improvement. At EY, I direct a 20-member cross-functional team across 10 concurrent Fortune 500 engagements, with portfolio-level governance and budget accountability up to $1M. My work includes KPI and SLA tracking, risk registers, executive reporting and client escalations. Earlier, I led an automation initiative that reduced manual effort by 60%, improved turnaround by 40% and saved 200+ analyst hours per month.</p>
+   <p style="margin:0 0 16px;font-size:17px;font-weight:300;color:var(--color-neutral-800);text-wrap:pretty">I am now extending that operational foundation into AI governance and applied AI: translating emerging frameworks into practical controls, building human-supervised AI workflows and writing about the operating realities of AI adoption through The Operating Layer.</p>
+   <p style="margin:24px 0 0;display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--color-neutral-700)"><span style="width:7px;height:7px;border-radius:50%;background:var(--color-accent);display:inline-block;flex:none"></span>Pune, India. Open to relocating in India and globally.</p>
   </div>
-
-  <!-- Project 1: Trading Signal Tool -->
-  <div class="project-card">
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem; flex-wrap:wrap; gap:1rem;">
-      <div class="project-tag">AI — Personal Project</div>
-      <div class="status-live">Phase 1 Live</div>
-    </div>
-    <h3 class="project-title">AI-Powered Trading Signal Tool</h3>
-    <p class="project-desc">Built an end-to-end AI-powered system that analyses Nifty and Sensex market levels in real time and generates automated buy/sell alerts via Telegram with entry price, target, and stop-loss values. Designed and shipped the full pipeline: data ingestion, signal generation model, and automated delivery. Phase 2 (full execution automation) in active development.</p>
-
-    <div class="project-details">
-      <div class="detail-item">
-        <strong>What I Owned</strong>
-        <span>End-to-end: from data ingestion architecture to signal logic to Telegram delivery pipeline</span>
-      </div>
-      <div class="detail-item">
-        <strong>Status</strong>
-        <span>Phase 1 live and running. Phase 2 in development.</span>
-      </div>
-      <div class="detail-item">
-        <strong>What This Shows</strong>
-        <span>AI system design, API integration, automation pipeline build, product ownership from zero</span>
-      </div>
-    </div>
-
-    <div class="project-tags">
-      <span class="tag">AI Pipeline Design</span>
-      <span class="tag">Automation</span>
-      <span class="tag">API Integration</span>
-      <span class="tag">Real-Time Data</span>
-      <span class="tag">Telegram Bot</span>
-      <span class="tag">0-to-1 Build</span>
-    </div>
+  <div style="flex:1 1 520px;min-width:0">
+   <div style="margin-bottom:14px;font-family:var(--font-mono);font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--color-accent)">Working principles</div>
+   <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--color-divider);border:1px solid var(--color-divider)">
+    <sc-for list="{{principles}}" as="p" hint-placeholder-count="4">
+     <div style="background:var(--color-bg);padding:24px 22px"><div style="font-family:var(--font-mono);font-size:12px;color:var(--color-accent)">{{p.n}}</div><div style="margin-top:10px;font-size:17px;line-height:1.3">{{p.h}}</div><div style="margin-top:6px;font-size:14px;color:var(--color-neutral-700)">{{p.d}}</div></div>
+    </sc-for>
+   </div>
   </div>
+ </div>
+</section>
 
-  <!-- Project 2: BGV Function Build -->
-  <div class="project-card">
-    <div class="project-tag">Operations — EY</div>
-    <h3 class="project-title">Built EY's BGV Function from 0 to 1</h3>
-    <p class="project-desc">Played a foundational role in scaling EY's Background Verification function from inception. Owned SOP creation, department structuring, and workflow design. Coordinated the end-to-end development of a proprietary internal software platform and led process automation initiatives that replaced manual operations with scalable, low-intervention systems.</p>
-
-    <div class="project-details">
-      <div class="detail-item">
-        <strong>Starting Point</strong>
-        <span>No function, no process, no platform. Built from a blank sheet.</span>
-      </div>
-      <div class="detail-item">
-        <strong>Delivered</strong>
-        <span>Full operating model: SOPs, workflows, proprietary platform, team structure</span>
-      </div>
-      <div class="detail-item">
-        <strong>Outcome</strong>
-        <span>Scalable, compliant BGV operation serving Fortune 500 clients with zero go-live gaps</span>
-      </div>
-    </div>
-
-    <div class="project-tags">
-      <span class="tag">0-to-1 Build</span>
-      <span class="tag">Process Design</span>
-      <span class="tag">Platform Delivery</span>
-      <span class="tag">Compliance</span>
-      <span class="tag">SOP Creation</span>
-    </div>
+<section id="streams" style="max-width:1200px;margin:0 auto;padding:110px 40px 40px;scroll-margin-top:70px">
+ <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:40px"><span style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">02</span><h2 style="margin:0;font-weight:400;font-size:52px;line-height:1.05">Areas of <span style="font-style:italic;color:var(--color-accent)">practice</span></h2></div>
+ <div style="display:flex;flex-wrap:wrap;border-bottom:1px solid var(--color-divider)">
+  <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+   <sc-if value="{{t.active}}" hint-placeholder-val="{{ false }}"><button sc-camel-on-click="{{t.pick}}" style="padding:16px 22px;margin-bottom:-1px;font-family:var(--font-body);font-size:15px;background:none;border:0;border-bottom:1px solid var(--color-accent);color:var(--color-text);cursor:pointer;min-height:48px">{{t.label}}</button></sc-if>
+   <sc-if value="{{t.idle}}" hint-placeholder-val="{{ true }}"><button sc-camel-on-click="{{t.pick}}" style="padding:16px 22px;margin-bottom:-1px;font-family:var(--font-body);font-size:15px;background:none;border:0;border-bottom:1px solid transparent;color:var(--color-neutral-600);cursor:pointer;min-height:48px" style-hover="color:var(--color-text)">{{t.label}}</button></sc-if>
+  </sc-for>
+ </div>
+ <div ref="{{tabRef}}" style="display:flex;flex-wrap:wrap;gap:56px;padding-top:44px">
+  <div style="flex:1 1 360px;min-width:0">
+   <p style="margin:0 0 12px;font-family:var(--font-mono);font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--color-accent)">{{cur.kicker}}</p>
+   <h3 style="margin:0 0 18px;font-weight:400;font-size:34px;line-height:1.15">{{cur.title}}</h3>
+   <p style="margin:0;font-size:16.5px;font-weight:300;color:var(--color-neutral-800);text-wrap:pretty">{{cur.text}}</p>
+   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px">
+    <sc-for list="{{cur.tags}}" as="g" hint-placeholder-count="5"><span class="tag tag-outline chip">{{g}}</span></sc-for>
+   </div>
   </div>
-
-  <!-- Project 3: Automation Initiative -->
-  <div class="project-card">
-    <div class="project-tag">Automation — EY</div>
-    <h3 class="project-title">Automation Initiative: 200+ Hours Saved Monthly</h3>
-    <p class="project-desc">Identified a high-volume manual workflow consuming significant analyst capacity. Led the end-to-end automation initiative: mapped existing processes, identified bottlenecks, coordinated the build with IT and operations teams, tested, and deployed. Delivered measurable results within a regulated Fortune 500 environment.</p>
-
-    <div class="project-details">
-      <div class="detail-item">
-        <strong>Effort Reduction</strong>
-        <span>60% reduction in manual analyst effort</span>
-      </div>
-      <div class="detail-item">
-        <strong>Speed Improvement</strong>
-        <span>40% reduction in turnaround time</span>
-      </div>
-      <div class="detail-item">
-        <strong>Hours Saved</strong>
-        <span>200+ analyst hours per month, consistently</span>
-      </div>
+  <div data-stagger="" style="flex:1 1 460px;min-width:0;border-top:1px solid var(--color-divider)">
+   <sc-for list="{{cur.points}}" as="p" hint-placeholder-count="4">
+    <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:18px 8px;border-bottom:1px solid var(--color-divider)" style-hover="background:var(--color-accent-100)">
+     <span style="font-family:var(--font-mono);font-size:12px;color:var(--color-accent)">{{p.n}}</span>
+     <div><div>{{p.h}}</div><div style="font-size:14px;color:var(--color-neutral-700);margin-top:3px">{{p.d}}</div></div>
     </div>
-
-    <div class="project-tags">
-      <span class="tag">Process Automation</span>
-      <span class="tag">Workflow Design</span>
-      <span class="tag">Cross-Functional Delivery</span>
-      <span class="tag">ROI Analysis</span>
-      <span class="tag">Change Management</span>
-    </div>
+   </sc-for>
   </div>
+ </div>
+</section>
 
-  <!-- Coming Soon -->
-  <div class="coming-soon-card">
-    <div class="cs-icon">⚗️</div>
+<section id="work" style="max-width:1200px;margin:0 auto;padding:100px 40px 40px;scroll-margin-top:70px">
+ <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:40px"><span style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">03</span><h2 style="margin:0;font-weight:400;font-size:52px;line-height:1.05">Case <span style="font-style:italic;color:var(--color-accent)">studies</span></h2></div>
+ <p style="max-width:760px;margin:-12px 0 30px;font-size:16px;font-weight:300;color:var(--color-neutral-700)">Selected examples of operational delivery, process transformation and independent AI work. Each project is labelled by its context so professional experience, simulations and personal builds are easy to distinguish.</p>
+<div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px">
+  <sc-for list="{{cases}}" as="c" hint-placeholder-count="4">
+   <a href="{{c.href}}" sc-camel-on-click="{{c.open}}" style="display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:300px;padding:36px;border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text);transition:border-color .25s,transform .25s" style-hover="border-color:var(--color-accent);transform:translateY(-3px)">
     <div>
-      <h3 class="cs-title">AI Governance & Safety Work — Coming Soon</h3>
-      <p class="cs-desc">Currently building expertise and portfolio evidence in AI governance, responsible AI principles, and safety frameworks. This section will be updated as projects are completed. Actively studying NIST AI RMF, GDPR/CCPA, and ethical AI deployment in enterprise environments.</p>
+     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase"><span style="color:var(--color-accent)">{{c.area}}</span><span style="color:var(--color-neutral-600)">{{c.kind}}</span></div>
+     <h3 style="margin:28px 0 14px;font-weight:400;font-size:30px;line-height:1.2">{{c.title}}</h3>
+     <p style="margin:0;font-size:15px;color:var(--color-neutral-700);text-wrap:pretty">{{c.text}}</p>
+     <div style="margin-top:22px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-neutral-600)">Deliverables</div>
+     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><sc-for list="{{c.deliv}}" as="d" hint-placeholder-count="4"><span class="tag tag-outline chip">{{d}}</span></sc-for></div>
     </div>
-  </div>
+    <span style="font-size:14px;color:var(--color-accent)">{{c.cta}} →</span>
+   </a>
+  </sc-for>
+ </div>
 </section>
 
-<!-- ACHIEVEMENTS -->
-<section id="achievements">
-  <div class="section-header">
-    <span class="section-number">03</span>
-    <h2 class="section-title">By the <em>Numbers</em></h2>
+<section id="journey" style="max-width:1200px;margin:0 auto;padding:100px 40px 40px;scroll-margin-top:70px">
+ <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:40px"><span style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">04</span><h2 style="margin:0;font-weight:400;font-size:52px;line-height:1.05">The <span style="font-style:italic;color:var(--color-accent)">journey</span></h2></div>
+ <div style="display:flex;flex-wrap:wrap;gap:56px">
+  <p style="flex:1 1 340px;min-width:0;margin:0;font-size:17px;font-weight:300;color:var(--color-neutral-800);text-wrap:pretty">Across EY and KPMG, I have built experience in delivery coordination, process improvement, stakeholder management and quality-focused operations. I am interested in roles where these capabilities meet transformation: project and program management, PMO, strategy & operations, implementation and operational AI governance.</p>
+  <div data-stagger="" style="flex:1 1 520px;min-width:0;border-top:1px solid var(--color-divider)">
+   <sc-for list="{{roles}}" as="r" hint-placeholder-count="6">
+    <div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 8px;border-bottom:1px solid var(--color-divider)" style-hover="background:var(--color-accent-100)">
+     <span style="font-family:var(--font-mono);font-size:12px;color:var(--color-accent)">{{r.y}}</span>
+     <div><div>{{r.t}}</div><div style="font-size:14px;color:var(--color-neutral-700);margin-top:3px">{{r.d}}</div></div>
+    </div>
+   </sc-for>
   </div>
-
-  <div class="achievements-grid">
-    <div class="achievement-item">
-      <div class="achievement-number">10</div>
-      <div class="achievement-label">Concurrent Fortune 500 Engagements</div>
-      <div class="achievement-context">Managed simultaneously as Team Lead at EY, maintaining 100% compliance and 95% client satisfaction across all accounts.</div>
-    </div>
-    <div class="achievement-item">
-      <div class="achievement-number">200+</div>
-      <div class="achievement-label">Analyst Hours Saved Per Month</div>
-      <div class="achievement-context">Delivered through automation initiative: 60% reduction in manual effort, 40% faster turnaround time.</div>
-    </div>
-    <div class="achievement-item">
-      <div class="achievement-number">$1M</div>
-      <div class="achievement-label">Budget Managed</div>
-      <div class="achievement-context">Full budget accountability across 5 global Fortune 500 client accounts, including planning, tracking, and delivery sign-off.</div>
-    </div>
-    <div class="achievement-item">
-      <div class="achievement-number">20%</div>
-      <div class="achievement-label">Operational Efficiency Improvement</div>
-      <div class="achievement-context">Through data-driven process redesign presented to senior global leadership across Fortune 500 accounts.</div>
-    </div>
-  </div>
+ </div>
 </section>
 
-<!-- CERTIFICATIONS -->
-<section id="certifications">
-  <div class="section-header">
-    <span class="section-number">04</span>
-    <h2 class="section-title">Credentials & <em>Certifications</em></h2>
-  </div>
-
-  <div class="certs-grid">
-    <div class="cert-item cert-highlight">
-      <div class="cert-issuer">Anthropic</div>
-      <div class="cert-name">Claude Certified Architect</div>
-      <div class="cert-year">2026</div>
+<section id="skills" style="max-width:1200px;margin:0 auto;padding:100px 40px 40px;scroll-margin-top:70px">
+ <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:36px"><span style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">05</span><h2 style="margin:0;font-weight:400;font-size:clamp(36px,5vw,52px);line-height:1.05">Skills &amp; <span style="font-style:italic;color:var(--color-accent)">tools</span></h2></div>
+ <p style="max-width:760px;margin:0 0 28px;font-size:15px;color:var(--color-neutral-700)">Professional delivery and operational capabilities, alongside applied AI skills and developing AI governance knowledge.</p>
+ <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1px;background:var(--color-divider);border:1px solid var(--color-divider)">
+  <sc-for list="{{skillGroups}}" as="g" hint-placeholder-count="6">
+   <div style="background:var(--color-bg);padding:26px 24px;min-width:0">
+    <h3 style="font-weight:400;font-size:19px;margin:0 0 18px;line-height:1.35;color:var(--color-text)">{{g.title}}</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:7px">
+     <sc-for list="{{g.items}}" as="skill" hint-placeholder-count="6"><span class="tag tag-outline chip" style="white-space:normal;line-height:1.45">{{skill}}</span></sc-for>
     </div>
-    <div class="cert-item cert-highlight">
-      <div class="cert-issuer">Anthropic</div>
-      <div class="cert-name">AI Automation with Claude</div>
-      <div class="cert-year">2026</div>
-    </div>
-    <div class="cert-item cert-highlight">
-      <div class="cert-issuer">Anthropic</div>
-      <div class="cert-name">AI Fundamentals with Claude</div>
-      <div class="cert-year">2026</div>
-    </div>
-    <div class="cert-item">
-      <div class="cert-issuer">Google</div>
-      <div class="cert-name">Google AI Professional Certificate</div>
-      <div class="cert-year">2026</div>
-    </div>
-    <div class="cert-item">
-      <div class="cert-issuer">Google</div>
-      <div class="cert-name">Google AI Essentials</div>
-      <div class="cert-year">2026</div>
-    </div>
-    <div class="cert-item">
-      <div class="cert-issuer">DeepLearning.AI / Coursera</div>
-      <div class="cert-name">Generative AI for Everyone</div>
-      <div class="cert-year">2026</div>
-    </div>
-    <div class="cert-item cert-highlight">
-      <div class="cert-issuer">Scrum Alliance</div>
-      <div class="cert-name">Certified ScrumMaster (CSM)</div>
-      <div class="cert-year">2025</div>
-    </div>
-    <div class="cert-item">
-      <div class="cert-issuer">Coursera</div>
-      <div class="cert-name">Google Project Management Certificate</div>
-      <div class="cert-year">2025</div>
-    </div>
-    <div class="cert-item">
-      <div class="cert-issuer">PMI — In Progress</div>
-      <div class="cert-name">PMP — Project Management Professional</div>
-      <div class="cert-year">2026</div>
-    </div>
-  </div>
+   </div>
+  </sc-for>
+ </div>
 </section>
 
-<!-- CURRENTLY BUILDING -->
-<section id="building">
-  <div class="section-header">
-    <span class="section-number">05</span>
-    <h2 class="section-title">Currently <em>Building</em></h2>
+<section id="credentials" style="max-width:1200px;margin:0 auto;padding:100px 40px 40px;scroll-margin-top:70px">
+ <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px">
+  <div style="display:flex;align-items:baseline;gap:20px"><span style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">06</span><h2 style="margin:0;font-weight:400;font-size:52px;line-height:1.05">Credentials &amp; <span style="font-style:italic;color:var(--color-accent)">certifications</span></h2></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+   <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+    <sc-if value="{{f.active}}" hint-placeholder-val="{{ false }}"><button sc-camel-on-click="{{f.pick}}" style="padding:9px 16px;font-family:var(--font-mono);font-size:12px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;min-height:40px;border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-bg)">{{f.label}}</button></sc-if>
+    <sc-if value="{{f.idle}}" hint-placeholder-val="{{ true }}"><button sc-camel-on-click="{{f.pick}}" style="padding:9px 16px;font-family:var(--font-mono);font-size:12px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;min-height:40px;border:1px solid var(--color-neutral-300);background:transparent;color:var(--color-neutral-700)" style-hover="color:var(--color-text)">{{f.label}}</button></sc-if>
+   </sc-for>
   </div>
-
-  <div class="building-grid">
-    <div class="building-item">
-      <div class="building-badge">In Progress</div>
-      <div class="building-icon">🏛️</div>
-      <div class="building-title">AI Governance Expertise</div>
-      <div class="building-desc">Studying NIST AI Risk Management Framework, GDPR/CCPA implications for AI systems, and responsible AI deployment in enterprise environments.</div>
-    </div>
-    <div class="building-item">
-      <div class="building-badge">In Progress</div>
-      <div class="building-icon">⚖️</div>
-      <div class="building-title">AI Safety & Ethics Frameworks</div>
-      <div class="building-desc">Building practical knowledge of bias monitoring, model transparency, explainability requirements, and acceptable use policy design for AI systems.</div>
-    </div>
-    <div class="building-item">
-      <div class="building-badge">Active</div>
-      <div class="building-icon">🚀</div>
-      <div class="building-title">Trading Signal Tool — Phase 2</div>
-      <div class="building-desc">Extending Phase 1 (live alert generation) to full execution automation. Building the decision layer that converts signals into automated trade instructions.</div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-inner">
-    <div class="contact-text">
-      <p class="big">Let's build something <em>meaningful</em> together.</p>
-      <p>I am actively exploring roles at the intersection of AI operations, programme management, and AI governance. Open to opportunities in India and internationally.</p>
-      <a href="mailto:grushabhatia@gmail.com" class="btn-primary">Send a Message</a>
-    </div>
-
-    <div class="contact-links">
-      <a href="mailto:grushabhatia@gmail.com" class="contact-link">
-        <span class="contact-link-icon">Email</span>
-        grushabhatia@gmail.com
-      </a>
-      <a href="https://linkedin.com/in/grushab" target="_blank" class="contact-link">
-        <span class="contact-link-icon">LinkedIn</span>
-        linkedin.com/in/grushab
-      </a>
-      <div class="contact-link" style="cursor:default;">
-        <span class="contact-link-icon">Location</span>
-        Pune, India — Open to Relocation
+ </div>
+ <div ref="{{certRef}}" style="display:flex;flex-direction:column;gap:30px">
+  <sc-for list="{{certGroups}}" as="group" hint-placeholder-count="3">
+   <div>
+    <h3 style="margin:0 0 12px;font-size:19px;font-weight:400;display:flex;align-items:center;gap:12px"><span>{{group.title}}</span><span style="font-family:var(--font-mono);font-size:12px;color:var(--color-neutral-600)">{{group.count}}</span></h3>
+    <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1px;background:var(--color-divider);border:1px solid var(--color-divider)">
+     <sc-for list="{{group.items}}" as="c" hint-placeholder-count="3">
+      <div style="background:var(--color-bg);padding:24px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0">
+       <div><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-neutral-600)">{{c.issuer}}</div><div style="margin-top:10px;font-size:16.5px;line-height:1.4">{{c.name}}</div></div>
+       <div class="{{c.tagClass}}">{{c.status}}</div>
       </div>
+     </sc-for>
     </div>
-  </div>
+   </div>
+  </sc-for>
+ </div>
+ <p style="margin:20px 0 0;font-size:14px;color:var(--color-neutral-700)">Education: Bachelor of Business Administration (Finance), MIT School of Management, Pune, 2019. Shorter courses (Google AI Essentials, Generative AI for Everyone, AI Fundamentals with Claude) are on my CV.</p>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <span>© 2026 Grusha Bhatia</span>
-  <span>Project Manager & AI Operations Professional</span>
-  <span>Mumbai, India</span>
-</footer>
+<section style="max-width:1200px;margin:0 auto;padding:100px 40px 110px">
+ <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:40px"><span style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">07</span><h2 style="margin:0;font-weight:400;font-size:52px;line-height:1.05">Currently <span style="font-style:italic;color:var(--color-accent)">building</span></h2></div>
+ <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px">
+  <div style="border-top:1px solid var(--color-accent);padding-top:20px"><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-accent)">In progress</div><div style="margin:10px 0 8px;font-size:18px">AI governance frameworks in practice</div><div style="font-size:14.5px;color:var(--color-neutral-700)">Developing practical capability through an independent recruitment and BGV governance simulation.</div></div>
+  <div style="border-top:1px solid var(--color-accent);padding-top:20px"><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-accent)">Ongoing</div><div style="margin:10px 0 8px;font-size:18px">The Operating Layer</div><div style="font-size:14.5px;color:var(--color-neutral-700)">Weekly writing on AI, risk and program management on LinkedIn and <a href="https://substack.com/@operatinglayerr">Substack</a>, plus a LinkedIn community for risk, compliance and AI program professionals that I founded and moderate. Start with <a href="https://operatinglayerr.substack.com/p/why-the-operating-layer-exists">why it exists</a>.</div></div>
+  <div style="border-top:1px solid var(--color-accent);padding-top:20px"><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-accent)">Ongoing</div><div style="margin:10px 0 8px;font-size:18px">DAIGI AI governance course</div><div style="font-size:14.5px;color:var(--color-neutral-700)">Founding Ambassador, one of 25 worldwide, helping the founder co-create the institute's AI governance course and speaking publicly on AI governance.</div></div>
+ </div>
+</section>
 
+
+<section id="how-i-work" style="max-width:1200px;margin:0 auto;padding:0 40px 110px;scroll-margin-top:70px">
+ <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:40px"><span style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">08</span><h2 style="margin:0;font-weight:400;font-size:52px;line-height:1.05">How I <span style="font-style:italic;color:var(--color-accent)">work</span></h2></div>
+ <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--color-divider);border:1px solid var(--color-divider)">
+  <div style="background:var(--color-bg);padding:26px 24px"><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-accent)">Titles</div><div style="margin:10px 0 10px;font-size:19px;line-height:1.3">How do my titles line up?</div><div style="font-size:14.5px;color:var(--color-neutral-700)">Same function throughout, Operations and Delivery, from Analyst at KPMG in 2019 to Associate Consultant and Team Lead at EY today. Titles follow each firm's own ladder, so scope is the better guide: a 12-analyst team at KPMG, 5 client accounts at EY, now 20 people across 10 engagements.</div></div>
+  <div style="background:var(--color-bg);padding:26px 24px"><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-accent)">Direction</div><div style="margin:10px 0 10px;font-size:19px;line-height:1.3">Why operations into AI governance?</div><div style="font-size:14.5px;color:var(--color-neutral-700)">Governance works or fails in operations: SOPs, risk registers, SLAs, sign-off and escalation. I have run those for Fortune 500 clients for years. I now apply the same discipline to AI, in a governance simulation and in a Claude-based agent system with written rules and human review.</div></div>
+  <div style="background:var(--color-bg);padding:26px 24px"><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-accent)">Limits</div><div style="margin:10px 0 10px;font-size:19px;line-height:1.3">What do I not claim?</div><div style="font-size:14.5px;color:var(--color-neutral-700)">PMP is applied for, not earned. AIGP is in study. The governance case is a simulation, not a client engagement. EY results are as stated on my CV, and client names and data stay confidential. The agent system has known gaps, listed in its case study.</div></div>
+ </div>
+</section>
+
+<section id="contact" style="border-top:1px solid var(--color-divider);scroll-margin-top:70px">
+ <div style="max-width:1200px;margin:0 auto;padding:100px 40px 56px;display:flex;flex-wrap:wrap;gap:56px;justify-content:space-between">
+  <h2 style="flex:1 1 520px;min-width:0;margin:0;font-weight:400;font-size:clamp(44px,5.5vw,72px);line-height:1.05">Let's talk about <span style="font-style:italic;color:var(--color-accent)">what's next</span>.</h2>
+  <p style="flex:1 1 100%;max-width:760px;margin:-20px 0 0;font-size:16px;color:var(--color-neutral-700)">I am open to program and project delivery, PMO, strategy &amp; operations, founder's office and operational AI governance roles, in India and internationally. I also advise on AI governance independently.</p>
+  <div style="flex:1 1 100%;display:flex;flex-wrap:wrap;gap:12px;margin:-24px 0 0">
+   <a class="btn" href="downloads/Grusha_Bhatia_CV.pdf" download="Grusha_Bhatia_CV.pdf" style="background:var(--color-accent);border:1px solid var(--color-accent);color:var(--color-bg);padding:14px 24px;font-family:var(--font-body);font-size:14px;font-weight:500" style-hover="background:var(--color-accent-800)">Download CV</a>
+   <a class="btn" href="https://topmate.io/grusha_bhatia" style="border:1px solid var(--color-accent);color:var(--color-accent);padding:14px 24px;font-family:var(--font-body);font-size:14px" style-hover="background:var(--color-accent);color:var(--color-bg)">Book a call</a>
+   <a class="btn" href="mailto:grushabhatia@gmail.com" style="border:1px solid var(--color-neutral-300);color:var(--color-neutral-800);padding:14px 24px;font-family:var(--font-body);font-size:14px" style-hover="border-color:var(--color-accent)">Email me</a>
+  </div>
+<div style="flex:0 1 380px;min-width:0;border-top:1px solid var(--color-divider)">
+   <sc-for list="{{links}}" as="l" hint-placeholder-count="6">
+    <a href="{{l.href}}" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;overflow-wrap:anywhere;padding:16px 4px;border-bottom:1px solid var(--color-divider);color:var(--color-text)" style-hover="background:var(--color-accent-100)">
+     <span style="font-family:var(--font-mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--color-neutral-600);white-space:nowrap">{{l.k}}</span><span style="text-align:right">{{l.v}}</span>
+    </a>
+   </sc-for>
+  </div>
+ </div>
+ <div style="max-width:1200px;margin:0 auto;padding:20px 40px 36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--font-mono);font-size:12px;color:var(--color-neutral-600)"><span>© 2026 Grusha Bhatia</span><span>Pune, India</span></div>
+</section>
+</sc-if>
+
+<sc-if value="{{isCase1}}" hint-placeholder-val="{{ false }}">
+<article style="max-width:1200px;margin:0 auto;padding:88px 40px 110px">
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag tag-accent">Independent build · Personal workflow</span><span class="tag tag-outline" style="color:var(--color-accent-700)">AI Governance</span><span class="tag tag-outline" style="color:var(--color-accent-700)">Applied AI</span></div>
+ <h1 style="margin:34px 0 0;max-width:900px;font-weight:400;font-size:clamp(44px,5.6vw,76px);line-height:1.04;letter-spacing:-1px;text-wrap:balance">Designing and operating a <span style="font-style:italic;color:var(--color-accent)">governed</span> AI agent system</h1>
+ <p style="margin:30px 0 0;max-width:760px;font-size:19px;font-weight:300;color:var(--color-neutral-800);text-wrap:pretty">I designed and operate a personal system of scheduled AI workflows to reduce the coordination overhead of a multi-country job search. I retain responsibility for applications, messages, posts and scheduling. Boundaries are written operating instructions, not technically enforced connector access restrictions.</p>
+
+ <div class="blueprint" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:56px"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+  <sc-for list="{{meta}}" as="m" hint-placeholder-count="4">
+   <div style="padding:20px 22px;border-left:1px solid var(--color-divider);margin-left:-1px"><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-neutral-600)">{{m.k}}</div><div style="margin-top:4px;font-weight:500">{{m.v}}</div></div>
+  </sc-for>
+ </div>
+
+ <div class="blueprint" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:24px">
+  <sc-for list="{{pao1}}" as="x" hint-placeholder-count="3">
+   <div style="padding:24px 22px;border-left:1px solid var(--color-divider);margin-left:-1px">
+    <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-neutral-600)">{{x.k}}</div>
+    <sc-if value="{{x.m}}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;font-family:var(--font-heading);font-size:26px;line-height:1.15;color:var(--color-accent)">{{x.m}}</div></sc-if>
+    <div style="margin-top:8px;font-size:15px;color:var(--color-neutral-800)">{{x.v}}</div>
+   </div>
+  </sc-for>
+ </div>
+
+ <div style="display:flex;flex-wrap:wrap;gap:56px;margin-top:88px">
+  <div style="flex:0 1 260px;min-width:0"><div style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">01</div><h2 style="margin:8px 0 0;font-weight:400;font-size:36px;line-height:1.1">Context</h2></div>
+  <div style="flex:1 1 560px;min-width:0;font-size:17px;font-weight:300;color:var(--color-neutral-800)"><p style="margin:0 0 16px;text-wrap:pretty">A multi-country job search creates a repeatable but fragmented workload. The system is designed to research and score roles across 100+ company job boards, organise relevant information and prepare tailored CVs and application packs. The challenge was not simply to automate tasks. It was to define which tasks could be delegated safely, which data each agent could use, and where human approval had to remain mandatory.</p><p style="margin:0">I designed the workflow around a clear boundary: agents can research, score and prepare application materials, but they do not submit applications, send messages or make consequential decisions on my behalf. MCP connectors support the workflow, while written rules and human review govern its use.</p></div>
+ </div>
+
+ <div style="display:flex;flex-wrap:wrap;gap:56px;margin-top:88px">
+  <div style="flex:0 1 260px;min-width:0"><div style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">02</div><h2 style="margin:8px 0 0;font-weight:400;font-size:36px;line-height:1.1">Workflow inventory and operating limits</h2></div>
+  <div style="flex:1 1 560px;min-width:0;overflow-x:auto">
+   <sc-raw-table class="table" style="min-width:560px;font-size:15px">
+    <sc-raw-thead><sc-raw-tr><sc-raw-th>Agent</sc-raw-th><sc-raw-th>Function</sc-raw-th><sc-raw-th>Written instructions and limits</sc-raw-th></sc-raw-tr></sc-raw-thead>
+    <sc-raw-tbody>
+     <sc-for list="{{agents}}" as="a" hint-placeholder-count="6">
+      <sc-raw-tr><sc-raw-td style="font-weight:500;padding:14px 8px;vertical-align:top">{{a.n}}</sc-raw-td><sc-raw-td style="color:var(--color-neutral-700);padding:14px 8px;vertical-align:top">{{a.f}}</sc-raw-td><sc-raw-td style="color:var(--color-neutral-700);padding:14px 8px;vertical-align:top">{{a.l}}</sc-raw-td></sc-raw-tr>
+     </sc-for>
+    </sc-raw-tbody>
+   </sc-raw-table>
+  </div>
+ </div>
+
+ <div style="display:flex;flex-wrap:wrap;gap:56px;margin-top:88px">
+  <div style="flex:0 1 260px;min-width:0"><div style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">03</div><h2 style="margin:8px 0 0;font-weight:400;font-size:36px;line-height:1.1">Controls in operation</h2></div>
+  <div style="flex:1 1 560px;min-width:0">
+   <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--color-divider);border:1px solid var(--color-divider)">
+    <sc-for list="{{controls}}" as="c" hint-placeholder-count="6">
+     <div style="background:var(--color-bg);padding:22px"><div style="font-size:16px;line-height:1.3">{{c.h}}</div><div style="font-size:14px;color:var(--color-neutral-700);margin-top:4px">{{c.d}}</div></div>
+    </sc-for>
+   </div>
+   <div class="blueprint" style="margin-top:32px"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <div style="padding:14px 18px;border-bottom:1px solid var(--color-divider);font-family:var(--font-mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--color-neutral-600)">Known gaps and next steps (not yet done)</div>
+    <div style="padding:8px 18px 14px;font-size:14.5px;color:var(--color-neutral-800)">
+     <div style="padding:10px 0;border-bottom:1px solid var(--color-divider)"><b style="font-weight:500">Least privilege.</b> Connector access is broad, including tools able to post and book. Next step: scope each agent's connectors to read and draft only.</div>
+     <div style="padding:10px 0;border-bottom:1px solid var(--color-divider)"><b style="font-weight:500">Approval mode.</b> The outreach workflow runs in bypass-permissions mode. Next step: move it to approval mode.</div>
+     <div style="padding:10px 0;border-bottom:1px solid var(--color-divider)"><b style="font-weight:500">Incident register.</b> Incidents are captured as rules, not in a formal register.</div>
+     <div style="padding:10px 0;border-bottom:1px solid var(--color-divider)"><b style="font-weight:500">Output evaluation.</b> No repeatable output-quality test yet.</div>
+     <div style="padding:10px 0"><b style="font-weight:500">Agent charters.</b> A written charter per agent: owner, scope, data access and limits.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div style="display:flex;flex-wrap:wrap;gap:56px;margin-top:88px">
+  <div style="flex:0 1 260px;min-width:0"><div style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">04</div><h2 style="margin:8px 0 0;font-weight:400;font-size:36px;line-height:1.1">Incidents that created controls</h2></div>
+  <div style="flex:1 1 560px;min-width:0">
+   <sc-raw-table class="table" style="font-size:15px">
+    <sc-raw-thead><sc-raw-tr><sc-raw-th>Incident</sc-raw-th><sc-raw-th>Control introduced</sc-raw-th></sc-raw-tr></sc-raw-thead>
+    <sc-raw-tbody>
+     <sc-for list="{{incidents}}" as="i" hint-placeholder-count="4"><sc-raw-tr><sc-raw-td style="color:var(--color-neutral-700);padding:14px 8px;vertical-align:top">{{i.a}}</sc-raw-td><sc-raw-td style="font-weight:500;padding:14px 8px;vertical-align:top">{{i.b}}</sc-raw-td></sc-raw-tr></sc-for>
+    </sc-raw-tbody>
+   </sc-raw-table>
+  </div>
+ </div>
+
+ <div style="display:flex;flex-wrap:wrap;gap:56px;margin-top:88px">
+  <div style="flex:0 1 260px;min-width:0"><div style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">05</div><h2 style="margin:8px 0 0;font-weight:400;font-size:36px;line-height:1.1">Enterprise extension</h2><div style="margin-top:12px;display:flex"><span class="tag tag-neutral">Proposed design</span></div></div>
+  <div style="flex:1 1 560px;min-width:0;font-size:17px;font-weight:300;color:var(--color-neutral-800)"><p style="margin:0;text-wrap:pretty">How the same controls would scale inside an organisation: a named business owner and accountable executive; a central governance function with risk tiers and approval gates; security, privacy, legal and vendor review; lifecycle controls from intake to retirement; monitoring, incident escalation and audit evidence; and delegated-authority limits for every agent.</p></div>
+ </div>
+
+ <div style="display:flex;flex-wrap:wrap;gap:56px;margin-top:88px">
+  <div style="flex:0 1 260px;min-width:0"><div style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">06</div><h2 style="margin:8px 0 0;font-weight:400;font-size:36px;line-height:1.1">Reflection</h2></div>
+  <div style="flex:1 1 560px;min-width:0;font-size:17px;font-weight:300;color:var(--color-neutral-800)"><p style="margin:0;text-wrap:pretty">The system demonstrates workflow design and human-owned action boundaries. I personally designed workflows, refined rulebooks, configured and tested outputs, reviewed results and adjusted rules. Connector access remains broad, including tools capable of posting and booking; prompt instructions do not enforce least privilege. The outreach workflow uses bypass-permissions mode. On 13 December I used the pause switch to suspend all eight scheduled tasks until 20 December. It is a personal workflow rather than a production enterprise deployment. Next iterations include a formal incident register, repeatable output-quality evaluation and a written charter for each agent defining owner, scope, data access and limits.</p></div>
+ </div>
+
+ <div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:110px;padding-top:24px;border-top:1px solid var(--color-divider)">
+  <a href="#work" sc-camel-on-click="{{goHome}}" style="font-size:15px;color:var(--color-text)" style-hover="color:var(--color-accent)"><span style="display:block;font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-neutral-600)">Back</span>All case studies</a>
+  <a href="#top" sc-camel-on-click="{{next1}}" style="font-size:15px;text-align:right;color:var(--color-text)" style-hover="color:var(--color-accent)"><span style="display:block;font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-neutral-600)">Next</span>Multi-market trading and investment platform</a>
+ </div>
+</article>
+</sc-if>
+
+<sc-if value="{{isCaseN}}" hint-placeholder-val="{{ false }}">
+<article style="max-width:1200px;margin:0 auto;padding:88px 40px 110px">
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag tag-accent">{{cs.kind}}</span><sc-for list="{{cs.tags}}" as="t" hint-placeholder-count="2"><span class="tag tag-outline" style="color:var(--color-accent-700)">{{t}}</span></sc-for></div>
+ <h1 style="margin:34px 0 0;max-width:900px;font-weight:400;font-size:clamp(44px,5.6vw,76px);line-height:1.04;letter-spacing:-1px;text-wrap:balance">{{cs.title}}</h1>
+ <p style="margin:30px 0 0;max-width:760px;font-size:19px;font-weight:300;color:var(--color-neutral-800);text-wrap:pretty">{{cs.lede}}</p>
+ <div class="blueprint" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:56px"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+  <sc-for list="{{cs.meta}}" as="m" hint-placeholder-count="4">
+   <div style="padding:20px 22px;border-left:1px solid var(--color-divider);margin-left:-1px"><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-neutral-600)">{{m.k}}</div><div style="margin-top:4px;font-weight:500">{{m.v}}</div></div>
+  </sc-for>
+ </div>
+
+ <div class="blueprint" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:24px">
+  <sc-for list="{{cs.pao}}" as="x" hint-placeholder-count="3">
+   <div style="padding:24px 22px;border-left:1px solid var(--color-divider);margin-left:-1px">
+    <div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-neutral-600)">{{x.k}}</div>
+    <sc-if value="{{x.m}}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;font-family:var(--font-heading);font-size:26px;line-height:1.15;color:var(--color-accent)">{{x.m}}</div></sc-if>
+    <div style="margin-top:8px;font-size:15px;color:var(--color-neutral-800)">{{x.v}}</div>
+   </div>
+  </sc-for>
+ </div>
+ <sc-for list="{{cs.sections}}" as="s" hint-placeholder-count="3">
+  <div style="display:flex;flex-wrap:wrap;gap:56px;margin-top:88px">
+   <div style="flex:0 1 260px;min-width:0"><div style="font-family:var(--font-mono);font-size:13px;color:var(--color-accent)">{{s.n}}</div><h2 style="margin:8px 0 0;font-weight:400;font-size:36px;line-height:1.1">{{s.h}}</h2><sc-if value="{{s.note}}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px;display:flex"><span class="tag tag-neutral">{{s.note}}</span></div></sc-if></div>
+   <div style="flex:1 1 560px;min-width:0">
+    <sc-if value="{{s.paras}}" hint-placeholder-val="{{ false }}"><div style="font-size:17px;font-weight:300;color:var(--color-neutral-800)"><sc-for list="{{s.paras}}" as="p" hint-placeholder-count="1"><p style="margin:0 0 16px;text-wrap:pretty">{{p}}</p></sc-for></div></sc-if>
+    <sc-if value="{{s.stats}}" hint-placeholder-val="{{ false }}">
+     <div class="blueprint" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <sc-for list="{{s.stats}}" as="x" hint-placeholder-count="3"><div style="padding:24px 22px;border-left:1px solid var(--color-divider);margin-left:-1px"><div style="font-family:var(--font-heading);font-weight:400;font-size:46px;line-height:1;color:var(--color-accent)">{{x.v}}</div><div style="margin-top:8px;font-size:14px;color:var(--color-neutral-700)">{{x.l}}</div></div></sc-for>
+     </div>
+    </sc-if>
+    <sc-if value="{{s.grid}}" hint-placeholder-val="{{ false }}">
+     <div data-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--color-divider);border:1px solid var(--color-divider)">
+      <sc-for list="{{s.grid}}" as="c" hint-placeholder-count="4"><div style="background:var(--color-bg);padding:22px"><div style="font-size:16px;line-height:1.3">{{c.h}}</div><div style="font-size:14px;color:var(--color-neutral-700);margin-top:4px">{{c.d}}</div></div></sc-for>
+     </div>
+    </sc-if>
+    <sc-if value="{{s.downloads}}" hint-placeholder-val="{{ false }}">
+     <div style="display:grid;gap:1px;border:1px solid var(--color-divider);background:var(--color-divider)">
+      <sc-for list="{{s.downloads}}" as="d" hint-placeholder-count="3">
+       <a href="{{d.href}}" download="{{d.file}}" sc-camel-on-click="{{d.save}}" style="display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;background:var(--color-bg);padding:15px 18px;color:var(--color-text)" style-hover="background:var(--color-accent-100)">
+        <span style="min-width:0;flex:1 1 220px"><span style="display:block;font-size:15.5px;font-weight:500">{{d.title}}</span><span style="display:block;font-size:13px;color:var(--color-neutral-700);margin-top:3px">{{d.desc}}</span></span><span style="font-family:var(--font-mono);font-size:11px;color:var(--color-accent);white-space:nowrap">{{d.format}} ↓</span>
+       </a>
+      </sc-for>
+     </div>
+    </sc-if>
+    <sc-if value="{{s.decision}}" hint-placeholder-val="{{ false }}">
+     <div style="display:flex;flex-direction:column;gap:28px">
+      <p style="margin:0;font-size:17px;font-weight:300;color:var(--color-neutral-800);text-wrap:pretty">Toggle what the review found. The recommendation updates live: any unmet critical control is a No Go; unmet conditions make it a Conditional Go.</p>
+      <div style="border-top:1px solid var(--color-divider)">
+       <sc-for list="{{dec.items}}" as="d" hint-placeholder-count="6">
+        <button sc-camel-on-click="{{d.toggle}}" style="width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 8px;background:none;border:0;border-bottom:1px solid var(--color-divider);font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:52px;transition:background .2s" style-hover="background:var(--color-accent-100)">
+         <sc-if value="{{d.on}}" hint-placeholder-val="{{ true }}"><span style="width:20px;height:20px;border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-bg);display:grid;place-items:center;font-size:13px;line-height:1">✓</span></sc-if>
+         <sc-if value="{{d.off}}" hint-placeholder-val="{{ false }}"><span style="width:20px;height:20px;border:1px solid var(--color-neutral-500)"></span></sc-if>
+         <span style="font-size:15.5px">{{d.label}}</span>
+         <span class="{{d.tagClass}}">{{d.kind}}</span>
+        </button>
+       </sc-for>
+      </div>
+      <div ref="{{verdictRef}}" class="blueprint" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+       <sc-for list="{{dec.verdicts}}" as="v" hint-placeholder-count="3">
+        <sc-if value="{{v.active}}" hint-placeholder-val="{{ false }}"><div style="padding:22px;background:var(--color-accent);color:var(--color-bg);transition:background .3s"><div style="font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-bg);opacity:.75">Recommendation</div><div style="margin-top:6px;font-family:var(--font-heading);font-weight:400;font-size:30px;line-height:1.1">{{v.label}}</div></div></sc-if>
+        <sc-if value="{{v.idle}}" hint-placeholder-val="{{ true }}"><div style="padding:22px;border-left:1px solid var(--color-divider);margin-left:-1px;color:var(--color-neutral-500)"><div style="font-size:11.5px">&nbsp;</div><div style="margin-top:6px;font-family:var(--font-heading);font-weight:400;font-size:30px;line-height:1.1">{{v.label}}</div></div></sc-if>
+       </sc-for>
+      </div>
+      <div style="font-size:15.5px;color:var(--color-neutral-800)"><strong style="font-weight:600">{{dec.reason}}</strong>
+       <sc-if value="{{dec.hasOpen}}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{dec.open}}" as="o" hint-placeholder-count="2"><span class="{{o.cls}}">{{o.label}}</span></sc-for></div></sc-if>
+      </div>
+     </div>
+    </sc-if>
+    <sc-if value="{{s.rows}}" hint-placeholder-val="{{ false }}">
+     <div style="overflow-x:auto"><sc-raw-table class="table" style="min-width:520px;font-size:15px">
+      <sc-raw-thead><sc-raw-tr><sc-for list="{{s.head}}" as="th" hint-placeholder-count="3"><sc-raw-th>{{th}}</sc-raw-th></sc-for></sc-raw-tr></sc-raw-thead>
+      <sc-raw-tbody><sc-for list="{{s.rows}}" as="r" hint-placeholder-count="4"><sc-raw-tr><sc-raw-td style="font-weight:500;padding:14px 8px;vertical-align:top">{{r.a}}</sc-raw-td><sc-raw-td style="color:var(--color-neutral-700);padding:14px 8px;vertical-align:top">{{r.b}}</sc-raw-td><sc-if value="{{r.c}}" hint-placeholder-val="{{ false }}"><sc-raw-td style="color:var(--color-neutral-700);padding:14px 8px;vertical-align:top">{{r.c}}</sc-raw-td></sc-if></sc-raw-tr></sc-for></sc-raw-tbody>
+     </sc-raw-table></div>
+    </sc-if>
+   </div>
+  </div>
+ </sc-for>
+ <div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:110px;padding-top:24px;border-top:1px solid var(--color-divider)">
+  <a href="#work" sc-camel-on-click="{{goHome}}" style="font-size:15px;color:var(--color-text)" style-hover="color:var(--color-accent)"><span style="display:block;font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-neutral-600)">Back</span>All case studies</a>
+  <a href="#top" sc-camel-on-click="{{nextN}}" style="font-size:15px;text-align:right;color:var(--color-text)" style-hover="color:var(--color-accent)"><span style="display:block;font-family:var(--font-mono);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--color-neutral-600)">Next</span>{{nextTitle}}</a>
+ </div>
+</article>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;gridPaper&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;defaultCertFilter&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;all&quot;,&quot;done&quot;,&quot;prog&quot;,&quot;next&quot;],&quot;default&quot;:&quot;all&quot;,&quot;tsType&quot;:&quot;'all'|'done'|'prog'|'next'&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
+class Component extends DCLogic {
+  state = { page: 'home', s: 0, f: null, tried: false, ref: '', k: 0, ci: 1, dec: [true, true, false, true, false, true] };
+  verdictRef = React.createRef();
+  openCase(i) { this.setState({ ci: i }); this.go('cs'); }
+  syncHash() { try { const p = this.state.page; const h = p === 'home' ? '' : p === 'case' ? '#case-agent' : '#case-' + this.state.ci; if (p !== 'home' || /^#case/.test(location.hash)) history.replaceState(null, '', h || (location.pathname + location.search)); } catch (e) {} }
+  progRef = React.createRef(); heroRef = React.createRef(); crossRef = React.createRef();
+  tabRef = React.createRef(); certRef = React.createRef();
+  componentDidMount() {
+    try { const m = /^#case-(agent|\d)$/.exec(location.hash); if (m) { if (m[1] === 'agent') this.setState({ page: 'case' }); else this.setState({ page: 'cs', ci: +m[1] }); } } catch (e) {}
+    this.rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (this.rm) this.setState({ k: 1 });
+    this.pending = [];
+    this.show = el => { if (el.hasAttribute('data-count')) { [...el.children].forEach(c => { c.style.opacity = 1; c.style.transform = 'none'; }); this.countUp(); } else { el.style.opacity = 1; el.style.transform = 'none'; } };
+    this.check = () => { const lim = scrollY + innerHeight >= document.documentElement.scrollHeight - 4 ? Infinity : innerHeight - 40; this.pending = this.pending.filter(el => { if (!el.isConnected) return false; if (el.getBoundingClientRect().top < lim) { this.show(el); return false; } return true; }); };
+    this.onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (this.progRef.current) this.progRef.current.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+      let act = null;
+      ['about', 'streams', 'work', 'journey', 'credentials', 'contact'].forEach(id => { const s = document.getElementById(id); if (s && s.getBoundingClientRect().top < innerHeight * 0.4) act = id; });
+      document.querySelectorAll('[data-nav]').forEach(a => { a.style.boxShadow = a.dataset.nav === act ? 'inset 0 -2px 0 var(--color-accent)' : 'none'; });
+      this.check();
+    };
+    addEventListener('resize', this.onScroll);
+    addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll();
+    this.bindHero(); this.scan(); this.applyTheme();
+  }
+  applyTheme() {
+    const grid = this.props.gridPaper ?? false;
+    if (grid === this._grid) return; this._grid = grid;
+    const b = document.body.style;
+    b.backgroundImage = grid ? 'linear-gradient(color-mix(in srgb, var(--color-accent) 9%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 9%, transparent) 1px, transparent 1px)' : '';
+    b.backgroundSize = grid ? '24px 24px' : '';
+    b.backgroundColor = 'var(--color-bg)';
+  }
+  componentWillUnmount() { removeEventListener('scroll', this.onScroll); removeEventListener('resize', this.onScroll); cancelAnimationFrame(this.raf); }
+  componentDidUpdate() {
+    const pop = r => !this.rm && r.current && r.current.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    if (this._s !== undefined && this._s !== this.state.s) pop(this.tabRef);
+    if (this._dv !== undefined && this._dv !== this.verdict && !this.rm && this.verdictRef.current) this.verdictRef.current.animate([{ transform: 'scale(.97)', opacity: .6 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    this._dv = this.verdict;
+    if (this._f !== undefined && this._f !== this.state.f) pop(this.certRef);
+    this._s = this.state.s; this._f = this.state.f;
+    if (this._p !== this.state.page) { this._p = this.state.page; this.bindHero(); }
+    this.scan(); this.onScroll && this.onScroll(); this.applyTheme();
+  }
+  scan() {
+    if (!this.pending) return;
+    const lim = innerHeight - 40;
+    document.querySelectorAll('[data-count]').forEach(el => { if (!el.dataset.rv) { el.dataset.rv = 1; if (this.rm || el.getBoundingClientRect().top < lim) this.show(el); else this.pending.push(el); } });
+    if (this.rm) return;
+    document.querySelectorAll('main section > *, section > *, article > *, [data-stagger] > *').forEach(el => {
+      if (el.dataset.rv || el.hasAttribute('data-stagger') || el.hasAttribute('data-count') || el.matches('i.corner') || el === this.crossRef.current) return;
+      el.dataset.rv = 1;
+      if (el.getBoundingClientRect().top < lim) return;
+      const p = el.parentElement, d = p && p.hasAttribute('data-stagger') ? Math.min([...p.children].filter(c => !c.matches('i.corner')).indexOf(el), 8) * 70 : 0;
+      el.style.opacity = 0; el.style.transform = 'translateY(22px)';
+      el.style.transition = 'opacity .7s ease ' + d + 'ms, transform .7s cubic-bezier(.2,.7,.2,1) ' + d + 'ms';
+      this.pending.push(el);
+    });
+  }
+  countUp() {
+    if (this.state.k >= 1 || this.counting) return; this.counting = true;
+    const t0 = performance.now(), D = 1400;
+    const step = () => { const x = Math.min((performance.now() - t0) / D, 1); this.setState({ k: 1 - Math.pow(1 - x, 3) }); if (x < 1) this.raf = requestAnimationFrame(step); else this.counting = false; };
+    this.raf = requestAnimationFrame(step);
+    clearTimeout(this.kt); this.kt = setTimeout(() => { if (this.state.k < 1) this.setState({ k: 1 }); }, D + 600);
+  }
+  bindHero() {
+    const h = this.heroRef.current, c = this.crossRef.current;
+    if (!h || !c || h._bound) return; h._bound = true;
+    const X = c.querySelector('[data-x]'), Y = c.querySelector('[data-y]'), L = c.querySelector('[data-l]');
+    h.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = h.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      c.style.opacity = 1; X.style.transform = 'translateX(' + x + 'px)'; Y.style.transform = 'translateY(' + y + 'px)';
+      L.style.transform = 'translate(' + (x + 10) + 'px,' + (y + 8) + 'px)';
+      L.textContent = 'X ' + String(Math.round(x)).padStart(4, '0') + '  Y ' + String(Math.round(y)).padStart(4, '0');
+    });
+    h.addEventListener('pointerleave', () => { c.style.opacity = 0; });
+  }
+  go(page, anchor) {
+    this.setState({ page }, () => {
+      this.syncHash();
+      const el = anchor && document.getElementById(anchor);
+      window.scrollTo(0, el ? el.getBoundingClientRect().top + window.scrollY - 70 : 0);
+    });
+  }
+  renderVals() {
+    const S = [
+      { label: 'Program Management', kicker: 'Delivery and governance', title: 'Programs delivered on scope, on time and under control', text: 'Planning and coordinating complex work across stakeholders, timelines, dependencies, risks and governance routines in regulated, client-facing environments.',
+        tags: ['Project planning','RAID management','Stakeholder alignment','Delivery tracking','Governance reporting'],
+        points: [['Cross-functional delivery','Directed a 20-member team spanning operations, technology, legal and finance across 10 concurrent Fortune 500 engagements.'],['Delivery governance','Maintained portfolio-level KPI dashboards, SLA tracking, risk registers and executive status reporting.'],['Stakeholder management','Served as a primary client escalation point and aligned operations, technology, legal and finance stakeholders.'],['Operational controls','Worked in quality- and compliance-sensitive environments where accuracy and traceability matter.']] },
+      { label: 'Strategy & Operations', kicker: 'Operating model and process design', title: 'Operations designed to scale, measured to improve', text: 'Improving how work moves through an organisation: mapping current-state processes, identifying friction, shaping future-state workflows and supporting implementation.',
+        tags: ['Process mapping','Operating models','Workflow redesign','Automation','Continuous improvement'],
+        points: [['Function build-out','Helped build EY’s BGV function from inception, including SOP creation, department structuring, workflow design and coordination of proprietary platform delivery.'],['Process improvement','Used operational data and process analysis to identify improvement opportunities.'],['Automation delivery','Led an initiative associated with 60% less manual effort, 40% faster turnaround and 200+ analyst hours saved monthly.'],['Team enablement','Designed onboarding for 25+ analysts at KPMG and led task allocation and quality for a 12-analyst team.']] },
+      { label: 'AI Governance', kicker: 'Risk, controls and accountability for AI', title: 'Applying risk and control discipline to AI systems', text: 'Developing practical capability in AI governance by connecting established risk and compliance disciplines with AI-specific assessment, oversight, documentation and monitoring.',
+        tags: ['NIST AI RMF','ISO/IEC 42001','EU AI Act','Human oversight','Risk assessment'],
+        points: [['DAIGI founding ambassador','One of 25 founding ambassadors worldwide at the Data and AI Governance Institute, helping co-create its AI governance course.'],['Governed AI agent system','Written rules, human review and tracker checks; connector access is not technically restricted.'],['Pre-deployment review methodology','Go, Conditional Go or No Go decisions for high-risk AI use cases.'],['The Operating Layer','Weekly writing on AI, risk and program management.']] },
+      { label: 'Applied AI', kicker: 'AI systems and automation', title: 'Designing and delivering working AI systems', text: 'Exploring and building AI-enabled workflows and tools, with attention to clear scope, reliable inputs, permission boundaries and human approval.',
+        tags: ['Claude Code','AI agents','MCP connectors','API integration','Workflow automation'],
+        points: [['Governed AI-agent workflow','A personal multi-agent workflow with written rules, human review and tracker checks; connector access restrictions remain a gap.'],['AI-enabled research workflows','Exploring agentic workflows for structured research, tracking and content preparation.'],['Trading research platform','A developing multi-market research and analytics platform; trade execution remains manual.'],['Tools and methods','Claude, Claude Code, MCP concepts, APIs and workflow automation.']] }
+    ];
+    const tabs = S.map((x, i) => ({ label: x.label, active: i === this.state.s, idle: i !== this.state.s, pick: () => this.setState({ s: i }) }));
+    const c = S[this.state.s];
+    const cur = { ...c, points: c.points.map((p, i) => ({ n: '0' + (i + 1), h: p[0], d: p[1] })) };
+    const C = [
+      ['Anthropic','Claude Certified Architect: Professional','2026','done'],
+      ['Scrum Alliance','Certified ScrumMaster (CSM)','2025','done'],
+      ['Google · Coursera','Google Project Management Certificate','2025','done'],
+      ['Google','Google AI Professional Certificate','2026','done'],
+      ['Anthropic','AI Automation with Claude','2026','done'],
+      ['Udemy','Anti-Money Laundering (AML)','2024','done'],
+      ['PMI', 'PMP: Project Management Professional', 'Application submitted', 'prog'],
+      ['IAPP', 'AIGP: Artificial Intelligence Governance Professional', 'Currently studying', 'prog'],
+    ];
+    const f = this.state.f ?? this.props.defaultCertFilter ?? 'all';
+    const statusGroups = [['done','Completed'],['prog','Ongoing']];
+    const certGroups = statusGroups.filter(([key]) => f === 'all' || f === key).map(([key,title]) => {
+      const items = C.filter(x => key === x[3]).map(x => ({ issuer:x[0], name:x[1],
+        status: (x[3] === 'done' ? 'Completed · ' : x[3] === 'prog' ? 'Ongoing · ' : 'Up next · ') + x[2],
+        tagClass: x[3] === 'done' ? 'st st-done' : x[3] === 'prog' ? 'st st-prog' : 'st st-done' }));
+      return {title, count: items.length, items};
+    });
+    const filters = [['all','All'],...statusGroups].map(([k,l]) => ({label:l,active:f===k,idle:f!==k,pick:()=>this.setState({f:k})}));
+    const skillGroups = [{"title": "Program & project delivery", "items": ["Program and project management", "Delivery governance", "Agile (Scrum / Kanban)", "Risk and issue management", "Stakeholder management", "Cross-functional coordination", "Change management"]}, {"title": "Strategy & operations", "items": ["Process improvement", "Resource and work allocation", "Budget and cost tracking", "KPI and SLA monitoring", "Escalation management", "Performance management", "Operational reporting"]}, {"title": "Risk & compliance operations", "items": ["Background verification (BGV)", "Compliance operations", "Operational risk and controls", "Quality assurance", "SOP development", "Governance documentation", "Exception management", "Third-party risk management (TPRM)"]}, {"title": "AI governance · applied learning", "items": ["AI use-case inventory", "AI risk and impact assessment", "Human oversight design", "Vendor due diligence", "Control mapping", "NIST AI RMF", "EU AI Act", "ISO/IEC 42001"]}, {"title": "Applied AI & automation", "items": ["AI workflow design", "AI agents", "MCP connectors", "Prompt engineering", "Agentic workflows", "No-code automation", "UAT and acceptance criteria"]}, {"title": "Tools & analytics", "items": ["Power BI", "Microsoft Excel", "Jira", "Asana", "Confluence", "Notion", "Claude", "Claude Code"]}];
+        const cases = [
+      { area: 'Program Management · Operations', kind: 'Professional experience', title: 'Automating a high-volume compliance operation', text: 'Process automation in a regulated Fortune 500 environment: 60% less manual effort, 40% faster turnaround and 200+ analyst hours saved each month.', cta: 'Read case study', deliv: ['Process map', 'Business case', 'SOPs', 'Automated workflows', 'KPI and SLA tracking'], href: '#top', open: (e) => { e.preventDefault(); this.openCase(1); } },
+      {"area": "Program Management · Operations", "kind": "Professional experience", "title": "Leading delivery governance across concurrent BGV engagements", "text": "Resource and work allocation, escalation management, SLA recovery, performance dashboards, delivery reviews and budget tracking.", "cta": "Read case study", "deliv": ["SLA tracking", "Resource allocation", "Power BI / Excel reporting", "Budget governance"], "href": "#top", open: (e) => { e.preventDefault(); this.openCase(4); } },
+      {"area": "AI Governance · Strategy", "kind": "Independent simulation", "title": "Governing AI-powered recruitment and background verification", "text": "A fictional multinational recruitment and BGV engagement with 14 connected governance deliverables, 18 mapped risks, proposed assurance tests and a no-go production recommendation.", "cta": "Explore case study", "deliv": ["Regulatory mapping", "Risk register", "Impact assessment", "Control matrix", "14 downloadable artifacts"], "href": "#top", open: (e) => { e.preventDefault(); this.openCase(2); } },
+      { area: 'AI Governance · Applied AI', kind: 'Independent build · Personal workflow', title: 'Designing and operating a governed AI agent system', text: 'A personal job-search system of scheduled AI agents that researches and scores roles across 100+ company job boards, prepares tailored CVs and application packs, and uses MCP connectors with written rules and mandatory human review.', cta: 'Read case study', deliv: ['Workflow inventory', 'Written rulebooks', 'Tracker verification', 'Manual action boundary'], href: '#top', open: (e) => { e.preventDefault(); this.go('case'); } },
+      { area: 'Applied AI', kind: 'Independent build · In development', title: 'Multi-market trading and investment platform', text: 'An independent build for India, US and crypto markets; two phases are live, with backtest validation and manual execution safeguards.', cta: 'View platform', deliv: ['Data pipeline', 'Market analytics', 'Telegram alerts', 'Dhan, NSE and CoinDCX integrations'], href: '#top', open: (e) => { e.preventDefault(); this.openCase(3); } }
+    ];
+    const roles = [
+      { y: 'Oct 2025 – Present', t: 'EY · Associate Consultant, Operations & Delivery (Team Lead)', d: 'Direct a 20-member cross-functional team across 10 concurrent Fortune 500 engagements; own portfolio governance, KPI and SLA tracking, risk registers, executive reporting, client escalations and budget accountability up to $1M. Portfolio outcomes include 100% compliance and 95% client satisfaction.' },
+      { y: 'Oct 2023 – Sep 2025', t: 'EY · Senior Analyst, Operations & Delivery', d: 'Owned end-to-end delivery across five global Fortune 500 accounts and led an automation initiative delivering reported efficiency and turnaround improvements.' },
+      { y: 'Jan 2022 – Sep 2023', t: 'EY · Associate, Operations & Delivery', d: 'Coordinated Agile delivery rhythms and client onboarding; contributed to building EY’s BGV function, SOPs, workflows and proprietary platform delivery.' },
+      { y: 'Apr 2021 – Jan 2022', t: 'KPMG · Associate Consultant, Operations & Delivery', d: 'Promoted to Project Delivery and Quality Lead, managing task allocation and output quality for a 12-analyst team; designed onboarding for 25+ analysts.' },
+      { y: 'Jun 2019 – Mar 2021', t: 'KPMG · Analyst, Operations & Delivery', d: 'Delivered high-volume BGV and compliance outputs at 125% productivity against targets with 100% quality scores; received the 2020 KUDOS Award.' }
+    ];
+    const k = this.state.k;
+    const stats = [[7, '', '+', 'Years across EY and KPMG'], [60, '', '%', 'Reduction in manual effort'], [40, '', '%', 'Faster turnaround'], [200, '', '+', 'Analyst hours saved per month']]
+      .map(([n, pre, suf, l]) => ({ v: pre + Math.round(n * k) + suf, l }));
+    const links = [
+      { k: 'LinkedIn', v: 'linkedin.com/in/grushab', href: 'https://linkedin.com/in/grushab' },
+      { k: 'Email', v: 'grushabhatia@gmail.com', href: 'mailto:grushabhatia@gmail.com' },
+      { k: 'Substack', v: 'The Operating Layer', href: 'https://substack.com/@operatinglayerr' },
+      { k: 'Featured article', v: 'Why The Operating Layer exists', href: 'https://operatinglayerr.substack.com/p/why-the-operating-layer-exists' },
+      { k: 'Resume', v: 'Download CV (PDF)', href: 'downloads/Grusha_Bhatia_CV.pdf' },
+      { k: 'Book a call', v: 'topmate.io/grusha_bhatia', href: 'https://topmate.io/grusha_bhatia' },
+      { k: 'Location', v: 'Pune, India', href: '#contact' }
+    ];
+    const pao1 = [
+      { k: 'Problem', v: 'A multi-country job search is a heavy operational workload, and unconstrained automation risks irreversible actions taken on my behalf.' },
+      { k: 'Approach', v: 'Scheduled Claude workflows, written rulebooks, output testing and manual approval. Technical least privilege is a future improvement.' },
+      { k: 'Outcome', m: 'Job search and admin automated', v: 'Every send, post, invite and application stays a manual step.' }
+    ];
+    const principles = [
+      { n: '01', h: 'Define before you automate', d: 'A workflow that is not documented cannot be automated or governed. I map the process first.' },
+      { n: '02', h: 'Humans own the decisions', d: 'Agents draft and flag. A person approves anything that leaves the system.' },
+      { n: '03', h: 'Every fact carries a source', d: 'Outputs are checked against a source in that run, and failures are reported, never guessed.' },
+      { n: '04', h: 'Controls come from incidents', d: 'Each failure becomes a written rule, so the same mistake is not made twice.' }
+    ];
+    const meta = [{ k: 'Role', v: 'Independent designer and operator' }, { k: 'Timeline', v: 'Nov 2026 – present' }, { k: 'Scope', v: '8 scheduled tasks' }, { k: 'Stack', v: 'Claude, MCP connectors and workflow rules' }];
+    const agents = [
+      { n: 'Daily job pipeline', f: 'Finds, filters and scores roles; prepares shortlists within weekly caps', l: 'Writes new tracker rows only; never applies or edits status' },
+      { n: 'Networking list', f: 'Suggests contacts and follow-ups, with message drafts', l: 'Public sources only; never sends, invites or logs in' },
+      { n: 'Funding and hiring signals', f: 'Twice-weekly scan of funding news and hiring activity', l: 'Every entry requires a source link verified in that run' },
+      { n: 'Weekly content drafts', f: 'Drafts posts for The Operating Layer', l: 'Drafts only; publishing is manual' },
+      { n: 'Study session and review', f: 'Builds daily study sessions and a weekly review', l: 'Official sources only; never edits scores' },
+      { n: 'Calls agent', f: 'Tracks upcoming calls, prepares briefs and sends scheduled reminders', l: 'Scheduling and invites remain manual' },
+      { n: 'Daily outreach', f: 'Drafts two cold emails or messages per weekday; limited email lookup', l: 'Apollo and Lusha capped at ten lookups a week; never sends' }
+    ];
+    const controls = [
+      { h: 'Written, versioned rules', d: 'Each agent reads its rulebook on every run.' },
+      { h: 'Human-owned decisions', d: 'Status and notes fields belong to me; agents only append.' },
+      { h: 'Change freeze', d: 'No deletions while the system is being built.' },
+      { h: 'Source and freshness rules', d: 'Every external fact carries a source checked in that run.' },
+      { h: 'Stop conditions', d: 'A failed step is reported, never guessed.' },
+      { h: 'Draft-only authority', d: 'No agent sends, posts, invites or applies.' }
+    ];
+    const incidents = [
+      { a: '4 of 10 suggested contacts had changed roles', b: 'Six-month current-role verification rule' },
+      { a: 'Job postings closed before application packs were ready', b: "Same-day check on the employer's own posting" },
+      { a: 'A role was missed in a batch build', b: 'Reconciliation against the pipeline before sign-off' },
+      { a: 'A role closed before a follow-up was sent', b: 'Live-status check built into every draft' }
+    ];
+    const CS = [null,
+      { kind: 'Real work', tags: ['Program Management', 'Operations'], title: 'Automating a high-volume compliance operation',
+        pao: [{ k: 'Problem', v: 'Manual verification volume grew faster than the team, and turnaround became the constraint on the whole operation.' }, { k: 'Approach', v: 'Documented the process, separated judgement from rules-based steps, automated the routine and kept every control in place.' }, { k: 'Outcome', m: '60% less effort, 40% faster', v: '200+ analyst hours saved each month.' }],
+        lede: 'A compliance verification function in a regulated, Fortune 500 client environment. I helped build the function from inception and later led an automation initiative to reduce repetitive analyst work while retaining quality checks, compliance sign-off and escalation discipline.',
+        meta: [{ k: 'Role', v: 'Senior Analyst · Program delivery and automation initiative lead' }, { k: 'Organisation', v: 'EY · Fortune 500 client' }, { k: 'Timeline', v: 'Oct 2023 – Sep 2025' }, { k: 'Environment', v: 'Regulated compliance operations' }],
+        sections: [
+          { h: 'Context', paras: ['I contributed to building the compliance verification function from inception, including SOP creation, department structuring, workflow design, format standardisation and coordination of the proprietary internal platform. Analysts manually produced approximately 1,000 case reports every Tuesday for one Fortune 500 client. This limited capacity and turnaround. Repetitive work covered extraction, validation, document compilation, report generation, formatting and distribution.', 'The objective was to reduce avoidable manual work and improve turnaround while maintaining accuracy, quality checks and escalation discipline. I led the automation initiative in partnership with IT and operations teams, using operational data to identify opportunities, support the business case and coordinate implementation.'] },
+          { h: 'Approach', grid: [
+            { h: 'Understand the baseline', d: 'Mapped the end-to-end workflow and identified where repetitive, rules-based activity consumed analyst capacity.' },
+            { h: 'Shape the case for change', d: 'Agreed the baseline and success metrics with the sponsor; tracked benefits against the baseline. Leadership approved further investment after the reported 200+ monthly hours saved.' },
+            { h: 'Redesign and implement', d: 'Prioritised automation with the sponsor, defined requirements and acceptance criteria, controlled scope and tested with analysts before releases; the internal tech team built workflows in sprints.' },
+            { h: 'Protect service quality', d: 'Retained quality checks, SLA tracking and escalation paths so efficiency improvements did not remove operational oversight.' } ] },
+          { h: 'Delivery governance', grid: [
+            { h: 'Process ownership', d: 'Defined the workflow and standard operating procedures that gave the team a consistent way to execute and escalate work.' },
+            { h: 'Stakeholder alignment', d: 'Worked across operational and technology stakeholders and presented the improvement case to senior global leadership.' },
+            { h: 'Operational visibility', d: 'Used KPI and SLA tracking to maintain visibility into service performance and exceptions. In subsequent portfolio-level delivery responsibilities, I maintained dashboards, risk registers and executive status reporting across concurrent engagements.' },
+            { h: 'Human judgement', d: 'Kept judgement-led verification and exception handling with analysts rather than treating every step as automatable.' }
+          ] },
+          { h: 'Outcomes', stats: [{ v: '60%', l: 'Reduction in manual effort' }, { v: '40%', l: 'Faster turnaround' }, { v: '200+', l: 'Analyst hours saved per month' }], paras: ['These are the project outcomes stated on my CV. Separately, a data-driven process redesign improved operational efficiency by 20% and was presented to senior global leadership. This portfolio does not display client-identifying information or underlying operational data.'] },
+          { h: 'Reflection', paras: ['The improvement depended on understanding the process before automating it. The work also reinforced that efficiency is only meaningful when quality, exceptions and accountability remain visible. That operating discipline is directly relevant to technology-enabled transformation and AI governance.'] }
+        ] },
+      {"kind": "Independent simulation · AI-assisted", "tags": ["AI Governance", "HR Technology", "Operational Risk"], "title": "Governing AI-powered recruitment and background verification", "lede": "An end-to-end simulated consulting engagement for a fictional multinational employer adopting AI-assisted CV screening and background verification. The design connects regulatory applicability, candidate rights, operational controls and program delivery to an evidence-based deployment recommendation.", "meta": [{"k": "Context", "v": "Independent portfolio simulation"}, {"k": "Scope", "v": "Germany and India"}, {"k": "Artifacts", "v": "14 reports and workbooks"}, {"k": "Decision", "v": "NO GO for production"}], "pao": [{"k": "Problem", "v": "AI recommendations can affect employment access, amplify bias and incorrectly flag verification discrepancies."}, {"k": "Approach", "v": "A linked governance methodology from system intake through risk treatment, vendor assurance, testing, oversight and release gates."}, {"k": "Design outcome", "m": "14 deliverables · 18 risks", "v": "18 proposed controls, tests and monitoring measures; no evidence of live effectiveness."}], "sections": [{"h": "Scenario and scope", "note": "Fictional assumptions", "paras": ["Northstar Global Services and TalentVerify-X are fictional. The scenario assumes an employer with hiring operations in Germany and India, 12,000 applications and 1,500 hires annually. The figures are working assumptions, not business results.", "SYS01 parses and ranks CVs against job requirements. SYS02 extracts identity, employment and education evidence and flags discrepancies. Under the proposed boundary, AI does not reject candidates; qualified reviewers verify original evidence, resolve contested findings and record decisions."]}, {"h": "Regulatory grounding", "paras": ["The research covers EU AI Act, GDPR, India DPDP Act and Rules, NIST AI RMF and the public overview of ISO/IEC 42001. The regulatory mapping distinguishes binding obligations, implementation timelines, voluntary frameworks, and jurisdiction-specific questions requiring legal review.", "The scenario treats materially influential recruitment and verification recommendations as high-risk under the EU AI Act framework. Applicability and dates must be confirmed for the actual organisation and deployment. No legal opinion or standard certification is claimed."], "grid": [{"h": "EU and India", "d": "Map legal applicability, privacy, candidate rights and provider/deployer roles."}, {"h": "NIST AI RMF", "d": "Govern, Map, Measure and Manage connect the oversight lifecycle."}, {"h": "ISO/IEC 42001", "d": "Public management-system themes inform accountability and continuous improvement."}, {"h": "Evidence boundary", "d": "Source-linked regulatory facts are separate from fictional assumptions and proposed controls."}]}, {"h": "Risks and traceability", "stats": [{"v": "18", "l": "Identified scenario risks"}, {"v": "18", "l": "Mapped controls and proposed tests"}, {"v": "18", "l": "Proposed monitoring metrics"}], "paras": ["Each risk is linked to a control, a test, a monitoring indicator and a remediation action. Example: an incorrect background verification match may deny employment unfairly. The proposed response requires identity/source verification and human review before adverse decisions."], "head": ["Reference", "Traceability example"], "rows": [{"a": "R04 · Risk", "b": "Wrong-person match or false discrepancy."}, {"a": "C04 · Control", "b": "Verify identity and source evidence before adverse action."}, {"a": "T04 · Test", "b": "Test namesake and false-match scenarios against defined acceptance criteria."}, {"a": "M04 · Monitor", "b": "Track material false-match rates and escalate failure."}, {"a": "A05 · Remediate", "b": "Independent validation and corrective action before release."}]}, {"h": "Executive decision", "note": "NO GO · production", "paras": ["No candidate-impacting production deployment is recommended. All six approval gates remain open: scope/legal, vendor/security, independent validation, shadow-pilot authorisation, pilot exit and production approval.", "The proposed next step is discovery, remediation and a security-approved synthetic sandbox, not live hiring. No vendor evidence, candidate data, executed model tests, signed approvals or production outcomes were supplied. Workbook scoring and monitoring are unassessed until evidence is recorded."]}, {"h": "Judgement calls I made", "grid": [{"h": "Recommend, never reject", "d": "AI recommends and people decide. No autonomous rejection, and any adverse outcome needs an independent reviewer to sign it."}, {"h": "Scope exclusions", "d": "Biometric identification, emotion inference, social scraping, and medical or criminal-record checks stay out of the baseline."}, {"h": "No legal opinion", "d": "Recruitment ranking and verification flags are treated as high-risk, but applicability and dates are left for legal confirmation."}, {"h": "No Go over Conditional Go", "d": "Six gates lack evidence, and a score or a favourable model output never substitutes for mandatory evidence."}]}, {"h": "Download the engagement", "paras": ["Start with the executive decision report, risk register and control matrix, or download the complete 14-deliverable pack. All assets are labelled as independent simulation materials. Downloads are embedded in this portfolio; if a restricted preview blocks downloading, open the saved HTML directly in a browser."], "downloads": [{"title": "Complete engagement package", "desc": "All 14 reports/workbooks, case study and README", "format": "ZIP", "file": "Grusha_Bhatia_AI_Governance_Simulation.zip", "href": "downloads/Grusha_Bhatia_AI_Governance_Simulation.zip"}]}, {"h": "Discover and assess", "downloads": [{"title": "01 · AI Governance Assessment", "desc": "Engagement charter, gaps and scope boundaries", "format": "PDF", "file": "01_AI_Governance_Assessment.pdf", "href": "downloads/01_AI_Governance_Assessment.pdf"}, {"title": "02 · AI System Inventory", "desc": "Intended use, ownership and data-flow mapping", "format": "XLSX", "file": "02_AI_System_Inventory.xlsx", "href": "downloads/02_AI_System_Inventory.xlsx"}, {"title": "03 · Regulatory and Framework Mapping", "desc": "Source-linked EU and India applicability analysis", "format": "PDF", "file": "03_Regulatory_and_Framework_Mapping.pdf", "href": "downloads/03_Regulatory_and_Framework_Mapping.pdf"}, {"title": "04 · AI Risk Register", "desc": "18 risks, scoring, owners and treatment", "format": "XLSX", "file": "04_AI_Risk_Register.xlsx", "href": "downloads/04_AI_Risk_Register.xlsx"}, {"title": "05 · AI Impact Assessment", "desc": "Candidate rights and proportionality; illustrative DPIA-style assessment", "format": "PDF", "file": "05_AI_Impact_Assessment.pdf", "href": "downloads/05_AI_Impact_Assessment.pdf"}]}, {"h": "Design and validate controls", "downloads": [{"title": "06 · AI Vendor Due Diligence", "desc": "Evidence-based questionnaire and mandatory blockers", "format": "XLSX", "file": "06_AI_Vendor_Due_Diligence.xlsx", "href": "downloads/06_AI_Vendor_Due_Diligence.xlsx"}, {"title": "07 · AI Governance Control Matrix", "desc": "18 mapped controls and required evidence", "format": "XLSX", "file": "07_AI_Governance_Control_Matrix.xlsx", "href": "downloads/07_AI_Governance_Control_Matrix.xlsx"}, {"title": "08 · Human Oversight Framework", "desc": "Reviewer authority, appeals and stop rules", "format": "PDF", "file": "08_Human_Oversight_Framework.pdf", "href": "downloads/08_Human_Oversight_Framework.pdf"}, {"title": "09 · AI Testing and Validation Plan", "desc": "18 proposed tests and acceptance criteria; not executed", "format": "XLSX", "file": "09_AI_Testing_and_Validation_Plan.xlsx", "href": "downloads/09_AI_Testing_and_Validation_Plan.xlsx"}, {"title": "10 · AI Incident Management Framework", "desc": "Severity, containment and escalation", "format": "PDF", "file": "10_AI_Incident_Management_Framework.pdf", "href": "downloads/10_AI_Incident_Management_Framework.pdf"}]}, {"h": "Monitor and implement", "downloads": [{"title": "11 · Continuous Monitoring Dashboard", "desc": "18 proposed measures; no live observations", "format": "XLSX", "file": "11_Continuous_Monitoring_Dashboard.xlsx", "href": "downloads/11_Continuous_Monitoring_Dashboard.xlsx"}, {"title": "12 · Governance Committee and RACI", "desc": "Accountability and decision authority", "format": "XLSX", "file": "12_Governance_Committee_and_RACI.xlsx", "href": "downloads/12_Governance_Committee_and_RACI.xlsx"}, {"title": "13 · Executive Decision Report", "desc": "No-go recommendation, gates and approval conditions", "format": "PDF", "file": "13_Executive_Decision_Report.pdf", "href": "downloads/13_Executive_Decision_Report.pdf"}, {"title": "14 · Implementation Roadmap", "desc": "Sequencing, accountabilities and six stage gates", "format": "XLSX", "file": "14_Implementation_Roadmap.xlsx", "href": "downloads/14_Implementation_Roadmap.xlsx"}]}, {"h": "Capabilities demonstrated", "paras": ["Translating regulatory research into practical operating controls; connecting risks to tests and evidence; establishing decision rights and approval gates; creating a repeatable program roadmap. This is AI-assisted independent work, not professional client experience or a completed audit. The Assurance Lab and actual model testing are intentionally out of scope."]}]},
+      { kind: 'Independent build · In development', tags: ['Applied AI'], title: 'Multi-market trading and investment platform',
+        pao: [{ k: 'Problem', v: 'Indian, US and crypto markets normally need three separate tools.' }, { k: 'Approach', v: 'Built end to end with Claude Code on Dhan API, NSE and CoinDCX data, with a human making every trading decision.' }, { k: 'Outcome', m: '3 markets, 1 platform', v: 'Live data, analytics and Telegram alerts in a single view.' }],
+        lede: 'An independent trading and investment research platform for India, US and crypto markets, built with Claude Code using Dhan API, NSE and CoinDCX data. Two phases are live; execution remains manual, with daily loss limits and per-trade risk caps.',
+        meta: [{ k: 'Role', v: 'Designer and builder' }, { k: 'Markets', v: 'India, US, crypto' }, { k: 'Built with', v: 'Claude Code' }, { k: 'Data', v: 'Dhan API, NSE, CoinDCX' }],
+        sections: [
+          { h: 'Intended capabilities', grid: [
+            { h: 'Market data layer', d: 'Bring supported market data for Indian equities and derivatives, US markets and crypto into a consistent workflow.' },
+            { h: 'Research and analytics', d: 'Develop analytical views and signal logic, including a focus on Nifty and Sensex research.' },
+            { h: 'Alerting workflow', d: 'Prepare Telegram alerts when configured market conditions are met.' },
+            { h: 'Unified workspace', d: 'Reduce context switching by bringing multiple market research workflows into one interface.' } ] },
+          { h: 'Build status, validation and safeguards', paras: ['This is an independent build, not a live investment product or a record of trading performance. Two phases are live. Backtests were checked against real option premiums. An earlier model result showing a profit factor movement from 0.16 to 0.38 was identified as an artifact; the strategy was rejected rather than presented as a valid result. Daily loss limits, per-trade risk caps and the absence of automatic order execution keep every trade decision manual.'] },
+          { h: 'Data sources', head: ['Source', 'Used for'], rows: [
+            { a: 'Dhan API', b: 'Indian market data and broker connectivity' },
+            { a: 'NSE', b: 'Indian exchange data, including index data for Nifty' },
+            { a: 'CoinDCX', b: 'Crypto market data' } ] },
+          { h: 'How it was built', paras: ['I am building the workflow with Claude Code across data ingestion, analysis and alerting. A key validation lesson was rejecting an earlier model result after checking it against real option premiums: the apparent performance was an artifact, not a reliable signal. This is reflected in the platform’s emphasis on source validation, risk limits and human decision-making.'] }
+        ] }
+,
+      {"kind": "Professional experience", "tags": ["Operations", "Program Delivery", "Governance"], "title": "Leading delivery governance across concurrent BGV engagements", "lede": "Managing day-to-day resource allocation, operational performance and escalations across client-facing compliance operations, with a focus on maintaining service levels under competing demands.", "meta": [{"k": "Context", "v": "EY · BGV operations"}, {"k": "Role", "v": "Operations and delivery team lead"}, {"k": "Focus", "v": "SLA, capacity and performance"}, {"k": "Tools", "v": "Power BI and Microsoft Excel"}], "pao": [{"k": "Problem", "v": "Competing client deadlines, workload spikes and constrained resources can create delivery and SLA risk."}, {"k": "Approach", "v": "Prioritise urgent work, allocate resources against capacity, track delivery performance and communicate constraints."}, {"k": "Outcome", "m": "100% SLA adherence", "v": "Achieved following takeover of the operation. Period and client data are not published."}], "sections": [{"h": "Operating responsibilities", "grid": [{"h": "Resource and work allocation", "d": "Allocate analysts to cases according to urgency, capacity and deadlines."}, {"h": "Performance and quality", "d": "Track analyst productivity, quality scores, case volumes and resource utilisation."}, {"h": "Governance meetings", "d": "Lead delivery reviews, manage cross-functional coordination and escalate risks."}, {"h": "Cost governance", "d": "Manage resource costs, budget tracking, approvals and cost optimisation."}, {"h": "Lean-team performance", "d": "On a critical account run by a 2-person team, delivery achieved the fastest turnaround across all comparable client cohorts."}]}, {"h": "Managing delivery pressure", "paras": ["When workload spikes or capacity is insufficient, prioritise critical tasks and defer lower-priority work where feasible. Where commitments cannot be met, communicate limitations clearly to stakeholders rather than promising unattainable outcomes."]}, {"h": "Reporting and monitoring", "paras": ["Created governance trackers using Power BI and Excel to monitor case volumes, pending cases, ageing, SLA breaches, turnaround, quality, productivity, resource utilisation and client-level performance."]}, {"h": "Evidence boundary", "paras": ["The case describes reported professional responsibilities and results. No client names, internal dashboards or operational records are disclosed."]}]}
+    ];
+    CS.forEach(c => c && c.sections.forEach((s, i) => {
+      s.n = '0' + (i + 1);
+      if (s.downloads) s.downloads.forEach(d => {
+        d.save = (e) => {
+          e.preventDefault();
+          const link = document.createElement('a');
+          link.href = d.href;
+          link.download = d.file;
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          setTimeout(() => link.remove(), 1000);
+        };
+      });
+    }));
+    const DI = [['Bias testing passed across candidate groups', 1], ['Human review of every rejection', 1], ['Vendor transparency on model and training data', 1], ['Candidates told AI is used in screening', 0], ['Monitoring thresholds and re-review date set', 0], ['Decision logs and record-keeping in place', 0]];
+    const on = this.state.dec;
+    const crit = DI.filter((x, i) => x[1] && !on[i]), cond = DI.filter((x, i) => !x[1] && !on[i]);
+    const verdict = crit.length ? 'No Go' : cond.length ? 'Conditional Go' : 'Go';
+    this.verdict = verdict;
+    const dec = {
+      items: DI.map((x, i) => ({ label: x[0], on: on[i], off: !on[i], kind: x[1] ? 'Critical' : 'Condition', tagClass: x[1] ? 'tag tag-accent' : 'tag tag-neutral',
+        toggle: () => this.setState(st => ({ dec: st.dec.map((v, j) => j === i ? !v : v) })) })),
+      verdicts: ['Go', 'Conditional Go', 'No Go'].map(l => ({ label: l, active: l === verdict, idle: l !== verdict })),
+      reason: verdict === 'No Go' ? 'Blocked by ' + crit.length + ' unmet critical control' + (crit.length > 1 ? 's' : '') + ':' : verdict === 'Conditional Go' ? 'Deploy only once these conditions are met:' : 'All controls evidenced. Residual risk within appetite.',
+      open: (crit.length ? crit : cond).map(x => ({ label: x[0], cls: crit.length ? 'tag tag-accent' : 'tag tag-outline' })),
+      hasOpen: verdict !== 'Go'
+    };
+    return {
+      dec, verdictRef: this.verdictRef, progRef: this.progRef, heroRef: this.heroRef, crossRef: this.crossRef, tabRef: this.tabRef, certRef: this.certRef,
+      isHome: this.state.page === 'home', isCase: this.state.page !== 'home', isCase1: this.state.page === 'case', isCaseN: this.state.page === 'cs',
+      cs: CS[this.state.ci] || CS[1], nextTitle: this.state.ci === 1 ? CS[4].title : this.state.ci === 4 ? CS[2].title : this.state.ci === 2 ? cases[3].title : CS[1].title,
+      next1: (e) => { e.preventDefault(); this.openCase(3); },
+      nextN: (e) => { e.preventDefault(); this.state.ci === 2 ? this.go('case') : this.openCase(this.state.ci === 1 ? 4 : this.state.ci === 4 ? 2 : 1); },
+      goHome: (e) => { const a = e.currentTarget.getAttribute('href'); if (this.state.page !== 'home') { e.preventDefault(); this.go('home', a && a.slice(1)); } },
+      tabs, cur, certGroups, filters, skillGroups, cases, roles, stats, links, meta, pao1, principles, agents, controls, incidents,
+      tried: this.state.tried, ref: this.state.ref,
+      attempt: () => this.setState({ tried: true, ref: 'CR-' + (100 + Math.floor(Math.random() * 900)) })
+    };
+  }
+}
+</script>
 </body>
 </html>
